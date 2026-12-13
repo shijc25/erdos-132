@@ -5,11 +5,9 @@ title: "Rare Distances in Finite Planar Point Sets and Erdős Problem #132"
 authors:
   - family-names: Shi
     given-names: Jiacheng
-version: 1.0.0
-date-released: 2026-12-13
 license: Apache-2.0
 repository-code: "https://github.com/shijc25/erdos-132"
-url: "https://github.com/shijc25/erdos-132/tree/v1.0.0"
+url: "https://github.com/shijc25/erdos-132/tree/palomar/erdos-132"
 keywords:
   - discrete geometry
   - distance multiplicities

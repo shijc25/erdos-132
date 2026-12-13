@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 132: rare distances in finite planar point sets"
+  description: >-
+    For a set of n points in the Euclidean plane, a distance is rare if it
+    occurs between at least one and at most n unordered pairs of distinct
+    points. Every such set with n at least five has at least two rare
+    distances. The minimum number of rare distances among all sets of
+    cardinality n tends to infinity with n. This development proves both
+    assertions of Erdős problem 132 in Lean 4 with Mathlib.
+  authors: ["Jiacheng Shi"]
+  responsible_maintainers: ["Jiacheng Shi"]
+  license: Apache-2.0
+
+sources:
+  - title: "Rare Distances in Finite Planar Point Sets and Erdős Problem #132"
+    authors: ["Jiacheng Shi"]
+    id: "https://github.com/shijc25/erdos-132/blob/v1.0.0/paper/main.pdf"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The preprint and its companion Lean proof were developed together.
+      This revision ports the proof to a newer Lean release and separates
+      the statement from the proofs for comparison.
+  - title: "Erdős Problem 132"
+    id: "https://www.erdosproblems.com/132"
+    contributors:
+      - name: "Paul Erdős"
+        role: problem proposer
+      - name: "János Pach"
+        role: problem proposer
+    type: other
+    relationship: background
+    note: >-
+      The finite assertion uses the lower threshold n = 5. The limit is
+      uniform over all planar sets, with no proposed quantitative rate.
+  - title: "Erdős problem 132 for large point sets"
+    authors: ["Rohan Gupta"]
+    id: "https://github.com/rohanisgupta/erdos132-large-n/tree/f0bce0654656855f15f1071913e5b614c43530a9"
+    type: other
+    relationship: adapts
+    note: "The proof of divergence develops the block and common-centre method."
+
+related_formalizations:
+  - id: "https://github.com/shijc25/erdos-132/tree/8cf88198a4f5f97f6abdb8f56f66b27d2969ab8c"
+    relationship: builds-on
+    note: "The author's Lean 4.33.1 proof of both assertions, ported and reorganized here."
+  - id: "https://github.com/tomasztarlowski/erdos-132-rare-distances/tree/02b416b5bbc2e55a66db722bdabc8ae50c541133"
+    relationship: adapts
+    note: "Tomasz Tarłowski's coordinate, pair-counting and diameter lemmas."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/c8600fc5b75162b83c0fa1a085d886bd5d47bfd9/statements/erdos-132.lean"
+    relationship: adapts
+    note: "The statement and definitions contributed by YourFriendPollux to Left to Solve."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/erdos-132.R2.lean"
+    relationship: adapts
+    note: "Convex-layer estimates from sanchan's reduction."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000034"
+    relationship: independent
+    note: "Dwij Mehta's separate formalization of the asymptotic assertion. It is not used here."
+
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: ["52C10"]
+
+status:
+  scope: "Both the finite assertion for every n at least 5 and the uniform divergence assertion."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Erdos132.First.erdos132_first
+      file: Erdos132/Finite/S18Conclusion.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OMA.S_erdos_132.tendsto_minRareCount_atTop
+      file: Erdos132/Growth.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OMA.S_erdos_132.main
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: "Lean 4, Mathlib, and Python for auxiliary calculations."
+  notes: >-
+    AI systems contributed substantially to finding proof arguments,
+    formalizing and debugging the proofs, checking calculations, drafting
+    the paper and preparing this port under the author's direction.
+    Python is not part of the proof or its dependencies.
+
+fidelity:
+  divergences: >-
+    No known mismatch with the two stated assertions. The finite statement
+    concerns sets of at least five points. The four-point example and a
+    quantitative growth rate are outside the compared claims. Each
+    unordered pair is counted twice in offDiag and its multiplicity is
+    divided by two. The minimum is taken in the natural numbers and
+    coerced to the reals for the limit. Only Challenge.lean contains
+    deliberate statement placeholders.
+
+review:
+  status: self-assessed
+  notes: >-
+    Author-side compilation and verification with AI assistance.
+    No independent human review of the full proof is claimed.

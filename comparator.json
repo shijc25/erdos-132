@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos132.First.erdos132_first",
+    "OMA.S_erdos_132.tendsto_minRareCount_atTop",
+    "OMA.S_erdos_132.main"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

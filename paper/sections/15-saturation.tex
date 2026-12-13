@@ -1,0 +1,799 @@
+\section{Equality in the two-distance counts}\label{app:saturation}
+This appendix gives the supporting-disk arguments used in
+Section~\ref{sec:prelim}. Here $q$ counts all positive distances
+and $m=q-2$ counts those below $s$.
+
+\subsection{Chains at an edge with a leaf}
+Let $A\subseteq B$ consist of points each at distance $s$ from some
+member of $X$. Suppose $xy=s$ with $x,y\in A$, and $y$ is the only
+$s$-neighbour of $x$ in $A$. Take $x=(0,0)$ and $y=(s,0)$.
+All of $X$ lies in the lens cut out by the two closed disks of radius
+$s$ about $x,y$. Two points of this lens different from $x,y$ in
+the same closed half-plane of $xy$ are at distance strictly less
+than $s$. To see this, fix a point $(a,b)$ in the upper half of the lens other
+than $x,y$. On the boundary arc $(s-s\cos\theta,s\sin\theta)$,
+$0\le\theta\le\pi/3$, its squared distance is a constant minus
+$2s((s-a)\cos\theta+b\sin\theta)$. The maximum occurs at an end
+of the arc by concavity of the expression in parentheses. The other
+arc is symmetric. The distance to the upper equilateral vertex is
+strictly less than $s$ since the half-lens lies in the rectangle
+$[0,s]\times[0,\sqrt3s/2]$. Strict convexity of squared distance now
+gives the assertion.
+
+On either open side of $xy$ take the members of $A$ in order of
+increasing abscissa and adjoin $x$ at the beginning. These points
+form a strictly concave upper chain after reflection if necessary.
+In fact each interior vertex has a supporting disk of radius $s$
+centred on the other side or on the line $xy$, by the half-lens
+observation. A supporting centre for an interior vertex cannot be
+$x$ by the leaf condition.
+
+\begin{lemma}\label{lem:rankrow}
+In either chain a chord strictly increases in length when its index
+interval is properly enlarged. If there are $k$ steps in the chain,
+the rank in the list of $m$ shorter distances of a chord of span $i$
+lies in $[i,i+m-k]$. In particular $k\le m$.
+\end{lemma}
+\begin{proof}
+Write three successive points of a subchain as $(a,A_1),(b,B_1),(c,C_1)$.
+To extend the chord on the right it suffices to deal with $C_1<B_1$,
+since otherwise strict concavity gives $A_1<B_1$. A supporting centre
+$(u,v)$ for the last point has $u>0$, $v\le0$. Comparing its distances
+to the last two points gives
+\[
+ L=c^2+C_1^2-b^2-B_1^2\ge 2u(c-b)>0.
+\]
+Let $K$ be the increase in the squared chord length on replacing the
+middle point by the last one. Using $bA_1\ge aB_1$ gives
+\[
+ bK\ge (b-a)L+a\big((c-b)^2+(C_1-B_1)^2\big)>0 .
+\]
+Reflection in the perpendicular bisector proves the assertion for
+extension on the left. There the reflected leftmost abscissa is
+strictly positive, so $u=0$ is harmless. Every chord in this list
+is shorter than $s$ by the half-lens observation and the leaf
+condition. Shrink a chord to one step and enlarge it to $k$ steps
+one endpoint at a time to obtain the two rank inequalities.
+\end{proof}
+
+\begin{lemma}\label{lem:saturatedchain}
+If $|A|\ge2m+2$, both chains have $m$ steps. For $p\in X\setminus A$
+at most two points of $A\setminus\{y\}$ are at distance $s$ from $p$.
+\end{lemma}
+\begin{proof}
+The step counts sum to $|A|-2$, proving the first assertion.
+All the contacts in question lie in one chain. They are consecutive
+there. In fact, between two contacts the upper arc of the circle
+about $p$ lies in every supporting disk of the chain, by the arc
+observation. A point strictly below this arc cannot be supported
+by a disk centred in the lower half-plane.
+
+If three consecutive vertices are contacts, Lemma~\ref{lem:rankrow}
+gives successive lengths $\delta,\delta$ and a two-step length $d$
+equal to the next distance after $\delta$. The circumradius is $s$,
+so
+\[
+ s^2(4\delta^2-d^2)=\delta^4,\qquad
+ d^2>3\delta^2,\qquad d^2(4\delta^2-d^2)<\delta^4.
+\]
+A vertex of the minimum-distance graph has at least three neighbours
+by \eqref{eq:bad}. Normalize $\delta=1$. For three such neighbours
+on the unit circle, every smaller angular separation is either
+$60^\circ$ or at least $\theta=2\arcsin(d/2)$. The relations just
+obtained give $\theta>120^\circ$ and $4\sin^2\theta<1$, whence
+$\theta>150^\circ$. Two separations of $60^\circ$ force one of
+$120^\circ$. With at most one separation of $60^\circ$ the three
+smaller angular separations sum to more than $360^\circ$. Both
+conclusions are impossible.
+\end{proof}
+
+\subsection{One or two diameters with a common endpoint}
+\begin{lemma}\label{lem:one-two}
+The equality conditions \eqref{eq:saturated} at a common endpoint of
+all diameters contradict \eqref{eq:bad}.
+\end{lemma}
+\begin{proof}
+Every member of $B$ has an $s$-neighbour in $X$ by
+\eqref{eq:saturated}. The $s$-graph on $B$ is a forest. Indeed, each
+of its edges crosses a fixed diameter and hence the graph is bipartite.
+It cannot have an even cycle, since disjoint edges cross. More explicitly,
+for each edge of an even cycle its line would have to split the remaining
+cycle vertices equally, so that its two ends are opposite in convex order.
+We use Lemma~\ref{lem:saturatedchain} with $A=B$ whenever this forest
+has an edge, taking a leaf $x$ and its neighbour $y$.
+
+First suppose that $p$ has two diameter partners. Then $2q<n$ and
+$|B|=n-3\ge2m+2$. In the notation of \eqref{eq:saturated},
+$|S|=n-1\ge2q$ and the set $A$ of endpoints in $S$ has at most
+$q-1$ distances. It is strictly convex. By Proposition~\ref{prop:altman}
+and Lemma~\ref{lem:oddextension}, $|A|\le2(q-1)$. Hence
+$|P|=|S|+2-|A|\ge4$. Every member of $P$ belongs to $B$, so
+Lemma~\ref{lem:saturatedchain} forbids a leaf edge in $B$.
+But then $B$ itself is strictly convex with at most $m$ distances,
+contrary to $|B|\ge2m+2$.
+
+Suppose now that $pp'$ is the unique diameter. Both endpoints satisfy
+\eqref{eq:saturated}. Each has precisely two $s$-neighbours that are
+also endpoints of $s$-edges after its deletion. Call these two
+neighbours its \emph{active contacts}. If there is no $s$-edge in
+$B$, then the two circles of radius $s$ about $p,p'$ give
+$M(s)\le |B|+2=n$. Thus a leaf edge exists. Here $|B|=n-2\ge2m+2$.
+
+If $z\in B$ is a common $s$-neighbour of $p,p'$, every internal
+$s$-edge contains $z$. Otherwise the line of such an edge separates
+$p,p'$ but puts $z$ opposite both, by the half-lens observation.
+Each internal edge therefore has a leaf end different from $z$, and
+bisects the other points of $B$ by Lemma~\ref{lem:saturatedchain}.
+In a strictly convex polygon there is at most one such chord through
+$z$. The two active contacts of each of $p,p'$ must now be the two
+ends $x,y$ of this one edge, since common contacts lie on every
+internal edge. Thus $p,p'$ are the equilateral vertices on $xy$.
+The intersection of their disks subtends an angle of $60^\circ$ at
+$x$ and its other points lie strictly between the two tangent rays.
+The two first vertices after $x$ on the two chains are both at
+distance $\delta$ from $x$, so their separation is less than $\delta$.
+
+Assume then that there is no common contact. For any leaf $x$ with
+neighbour $y$ we claim
+\begin{equation}\label{eq:replacement}
+                         xp<s\quad\Longrightarrow\quad yp'=s .
+\end{equation}
+Put $p$ above $xy$ and $p'$ below it. The upper chain has a vertex
+$z$ with $xz=xp$ since it realizes all $m$ distances from $x$.
+Among two points on the upper semicircle about $x$ in the lens, the
+one with smaller abscissa is strictly farther from every point of the
+lower half-lens other than $x$. This follows by subtracting squared
+distances, since the smaller abscissa corresponds to a greater height.
+As $pp'=D>zp'$, the abscissa of $p$ is smaller than that of $z$.
+Any supporting centre for $z$ would therefore be at distance greater
+than $s$ from $p$. It can only be $p'$. Thus $z$ is an extra contact
+of $p'$ besides its two active contacts. Lemma~\ref{lem:saturatedchain}
+forces $y$ to be a contact of $p'$, proving \eqref{eq:replacement}.
+
+We show that the two active contacts of $p$ are joined by an $s$-edge.
+Otherwise take such a contact $x$. It has an internal neighbour,
+since it is not a common contact. It cannot be a leaf, by
+\eqref{eq:replacement} with $p,p'$ interchanged. Choose two internal
+neighbours $y,z$. Neither can be a leaf, by \eqref{eq:replacement}
+and the assumption that $p$ has no two adjacent contacts. In
+$X\setminus\{p',x\}$ all three of $p,y,z$ therefore still have
+$s$-neighbours. They lie on the circle about $x$ and are mutually
+at distance at most $s$. Their remaining supports contradict the arc
+observation. This proves the assertion. Exchanging $p,p'$ gives two
+disjoint internal $s$-edges. One must cross the other, whereas the
+two contacts of $p'$ must both be opposite $p'$ across the line
+through the contacts of $p$. This is impossible.
+\end{proof}
+
+\subsection{The square}
+\begin{lemma}\label{lem:square}
+Under \eqref{eq:bad} four vertices cannot form a square with diagonals
+$D$ and sides $s$.
+\end{lemma}
+\begin{proof}
+Normalize the vertices to $(\pm1,0),(0,\pm1)$, so $D=2$ and
+$s=\sqrt2$. Write $K=t^2$, and for $(u,v)\in B$ put $l=u^2+v^2$.
+The four squared distances to the square vertices are
+$1+l\pm2u,1+l\pm2v$. In particular
+\begin{equation}\label{eq:box}
+  l+2\max(|u|,|v|)\le1,\qquad
+  l\le 2d^2,\qquad d=(\sqrt3-1)/2 .
+\end{equation}
+Equality in the bound for $l$ requires $|u|=|v|=d$.
+Thus $\diam(B)^2\le8d^2<1.1$, with equality in the first inequality
+only for opposite corners $(\pm d,\pm d)$.
+
+First determine $V$. A new diameter partner of $(-1,0)$ satisfies
+$l+2u=3$. If the two vertical distances were at most $s$, we would
+have $l+2|v|\le1$, so $u\ge1+|v|$, giving an old vertex.
+Consequently another distance is $D$, and up to symmetry the new
+point is $(c,c)$, where $c=(\sqrt7-1)/2$. No two such new points
+can coexist since their squared distance would be $4c^2$ or $8c^2$,
+the first strictly between $2$ and $4$, the second greater than $4$.
+A point satisfying \eqref{eq:box} is at distance at most
+$\sqrt2(c+d)<2$ from $(c,c)$. Thus $|V|$ is four or five.
+
+For $z\in B$ let $N(z)$ count the squared distances in $\{2,K\}$ from
+$z$ to $V$, with multiplicity. In both cases $M_V(s)=4$ and
+$M_B(s)=0$. Hence
+\begin{equation}\label{eq:squarecount}
+ \sum_{z\in B}(N(z)-2)+M_B(t)+M_V(t)\ \ge\ 2|V|-2 .
+\end{equation}
+Write $P=1+l+2|u|$ and $Q=1+l+2|v|$.
+
+Suppose first $|V|=4$. We have $K\ge8d^2$. Indeed, at an $s$-contact
+with, say, $P=2$, one has $|u|\ge d$ and
+$Q\ge1+d^2>8d^2$. If $K<8d^2$, every such point must have
+$P=Q=2$, hence be a corner. At most two corners can be used since
+opposite ones are at squared distance $8d^2$. With at most two
+contacts per corner this contradicts $M(s)\ge n+1$ for $n\ge9$.
+
+If $N(z)\ge3$, one pair of opposite square vertices contributes twice.
+Its two squared distances sum to $2+2l<3$, so they must both be
+$K>1$. Thus one coordinate vanishes. If $u=0$, for instance, then
+$K=1+v^2$ and $Q=2$. This gives $|v|=\sqrt2-1$ and $K>1.1$.
+There are at most four such points and $N(z)\le3$. When any occurs,
+$M_B(t)=0$. Otherwise $M_B(t)\le2$ by the equality case in
+\eqref{eq:box}. In either case \eqref{eq:squarecount} fails.
+
+Now let $(c,c)$ be the fifth point, and set
+$H=l+2c^2-2c(u+v)$. We claim $K>1.42$.
+If $K\le1.42$, a double $s$-contact with $P=Q=2$ must be $(d,d)$.
+Indeed $(-d,-d)$ has $H>2$, and opposite signs give $1.42<H<2$.
+A double contact with $P=H=2$ and $Q<2$ is impossible. We have
+$|u|=(1-l)/2$ and $l\ge3-2\sqrt2$, and the condition $Q\le1.42$
+forces $|v|\le(0.42-l)/2$. As $u+v<0$ and $|u|>|v|$, we have $u<0$.
+The equation for $H$ then gives
+\[
+           v=\frac{(1-c)(1+l)}{2c}>\frac{0.42-l}{2},
+\]
+using $0.8228<c<0.8229$. The case $Q=H=2$ is symmetric. Thus there
+is at most one double contact and no triple contact. This gives
+$M(s)\le4+|B|+1=n$, proving the claim.
+
+The only possible contributions to $N(z)$ now come from $P,Q,H$.
+Also $M_B(t)=M_V(t)=0$ since $4-4c<1.42$. At most six points
+can have $N(z)=3$. For $P=Q=2$ only the two mixed signs can
+contribute. For $P=Q=K$ write $|u|=|v|=a$. Then
+$1+2a+2a^2=K>1.42$, so $0.178<a\le d$. Two positive signs give
+$H<K$, two negative signs give $H>2$, and mixed signs give
+$H=2a^2+2c^2<K$. Finally, if $\{P,Q\}=\{2,K\}$, fixing the order
+fixes $|u|-|v|$ and then both absolute values by strict monotonicity.
+Since they are unequal the distinct choices of signs give distinct
+values of $u+v$. At most two choices give $H\in\{2,K\}$ for each
+order. We get at most $2+2+2=6$ units of excess in \eqref{eq:squarecount},
+where eight were required.
+\end{proof}
+
+\subsection{The double star without an internal second distance}
+Let the centres be $a,b$ and let the two nonempty sets of leaves
+be the other diameter partners of $a,b$, respectively. In the short
+arc at $a$ the point $b$ is an extreme partner, since all the leaves
+are on the same side of $ab$ by crossing. Only the two extremes on
+this arc can be at distance $s$ from each other, and only these two
+can be $s$-neighbours of a point in $W$. Applying this at both ends
+and using \eqref{eq:fan} between the sets of leaves gives
+\begin{equation}\label{eq:starbounds}
+                          F\le3,\qquad |J|\le4 .
+\end{equation}
+
+\begin{lemma}\label{lem:drystar}
+In the double star case there is an $s$-edge in $B$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. We first treat $n\ge11$.
+Lemma~\ref{lem:rim} and \eqref{eq:starbounds} give
+\[
+               n+1\le F+w+|J|\le 3+n-6+4=n+1 .
+\]
+In particular $F=3$, and there are leaves $p,p'$ with
+$ap=bp'=D$, $bp=ap'=s$. They are the extreme partners just described,
+so $J=\{a,b,p,p'\}$. Normalize $D=2$, $a=(-1,0)$ and $b=(1,0)$.
+Up to reflection, $p=(\mu,H)$, $p'=(-\mu,H)$, where
+\[
+ \mu=1-s^2/4>0,\qquad H=\sqrt{3-2\mu-\mu^2},\qquad \mu^2\le1-\mu .
+\]
+The last inequality follows from $pp'\le s$.
+
+Every point $(u,v)$ of $W$ satisfies
+\[
+           (1+|u|)^2+v^2\le s^2,\qquad
+           (\mu+|u|)^2+(H-v)^2\le s^2 .
+\]
+Contacts are equalities. On $u=0$ there are two possible double
+contacts, one on each pair of symmetric circles. For $u>0$ the
+only two circles that can be met together have centres $a,p'$,
+at distance $s$ apart. Only one equilateral vertex is feasible.
+Reflection gives the fourth position. Thus each point has at most
+two contacts, and equality in the count forces all four positions,
+namely
+\begin{align*}
+ T_0&=(0,\sqrt{3-4\mu}),&
+ L_0&=(0,H-\sqrt{4-4\mu-\mu^2}),\\
+ Z_0&=(x,y),& Z_1&=(-x,y),\\
+ x&=(\sqrt3H-1-\mu)/2,& y&=(H-\sqrt3(1-\mu))/2 .
+\end{align*}
+If $T_y,L_y$ denote the two heights, these formulae give
+$T_y-y>\sqrt3x$ and $(2-\sqrt3)x<y-L_y<x$.
+The inequalities follow by squaring with $0<\mu$ and
+$\mu^2\le1-\mu$ and give
+\begin{equation}\label{eq:kite}
+             0<Z_0L_0<Z_0Z_1<Z_0T_0<T_0L_0<s .
+\end{equation}
+For the last comparison of the two long chords, use
+$2(T_y-y)(y-L_y)+(y-L_y)^2>x^2$.
+Consequently $q\ge6$ and $n\ge13$.
+
+Each of the four supporting circles already has two contacts which
+are supported by a second disk. By the arc observation any point
+of $W$ on a $t$-edge in $W$ must be one of the four double contacts.
+By \eqref{eq:kite} every such edge uses $T_0$. Hence
+$W\setminus\{T_0\}$ has $n-7\ge2(q-3)$ vertices and at most $q-3$
+distances. Corollary~\ref{cor:twocontacts} bounds the contacts on
+each circle after deletion by two. Restoring $T_0$ gives
+$M(s)\le3+4\cdot2+2=13$, a contradiction.
+
+For $n=9,10$, \eqref{eq:pair} gives $q=4$ and \eqref{eq:starbounds}
+gives $w\ge n-6$. In fact $4\le w\le5$. The upper bound follows
+from Proposition~\ref{prop:altman}. If $w=3$, the first bound of
+Lemma~\ref{lem:rim} forces $n=9$, $F=3$, $|J|=4$ and seven
+contacts between $W$ and $J$.
+For a point of $W$ there cannot be three contacts in $J$ when
+$F=3$, by the four-circle description above. Thus $w=3$ is impossible
+since it requires $F=3$ and $M_{W,J}(s)\ge7$.
+Each $v_0\in J$ now has at most two contacts in $W$ by
+Corollary~\ref{cor:twocontacts}. We show that the pairs obtained
+from those $v_0$ with two contacts are disjoint.
+
+Suppose $v_0$ has contacts $x,y$ and take two other members $z,w_0$
+of $W$. If $zx=zy$, put
+\[
+ A=xy^2,\quad B'=zx^2,\quad C=zw_0^2,\quad L=zv_0^2,\quad
+ E=v_0w_0^2,\quad F'=xw_0^2,\quad G=yw_0^2.
+\]
+All seven values belong to $\{\delta^2,t^2\}$. Projecting onto the
+perpendicular bisector $zv_0$ gives
+\begin{align}
+ (4B'-A)(L+C-E)^2&=L(2C+2B'-F'-G)^2,\label{eq:bis1}\\
+ A\big(4LC-(L+C-E)^2\big)&=L(G-F')^2.\label{eq:bis2}
+\end{align}
+Here $t<2\delta$ by the three-neighbour argument of
+Lemma~\ref{lem:saturatedchain}. Hence $z,v_0,w_0$ cannot be collinear,
+and \eqref{eq:bis2} gives $F'\ne G$. Scale $\delta^2$ to $1$ and
+write $T=t^2/\delta^2$. For clarity, the following is a short
+way to check all the polynomial substitutions. In $\mathbb Q[T]$
+take $F'=1$, $G=T$ and loop over $(A,B',C,L,E)\in\{1,T\}^5$.
+Form the differences of the two sides of \eqref{eq:bis1} and
+\eqref{eq:bis2}. The monic greatest common divisor, computed by
+successive remainders, is $1$ in 22 cases and $T$ in 10 cases.
+No positive root is possible.
+
+Thus the distances from $z$ to $x,y$ are $\delta,t$ in some order.
+The inequality $zx^2+zy^2>xy^2$ and $zv_0\le s$ put $z$ strictly
+on the side of $xy$ containing $v_0$. This follows by resolving
+$z$ along the perpendicular bisector. It follows that $w_0$ is on
+the same side, and the order of the two distances is reversed.
+Two distinct centres cannot give the same contact pair, since then
+their squared distance would be $4s^2-xy^2>3s^2>D^2$.
+If another centre gives $x,z$, the two reversed orders give
+$xy=xz=yw_0=zw_0$ and $xw_0=yz$. These points form a square of
+side $\delta$ and diagonal $t$.
+
+To see why this is impossible, normalize this last square to
+$(\pm1/2,\pm1/2)$. The squared distances of any further point
+to its vertices lie in $\{1,2,S\}$, where $S>2$, since the square
+is contained in $B$. Opposite sums agree. Unless the opposite pairs
+agree as multisets the only possibility is $\{1,3\}$ against
+$\{2,2\}$, which subtraction places at a vertex. In the matching
+case the point lies on a symmetry axis parallel to a side.
+The two squared distances there are $(h\pm1/2)^2+1/4$ with
+$h>1/2$, so the larger is $S$ and determines $h$ uniquely.
+There are at most four further points, contradicting $n\ge9$.
+
+The contact pairs are therefore disjoint. This gives
+$M(s)\le3+|J|+\floor{w/2}\le9$, the final contradiction.
+\end{proof}
+
+\subsection{The double star with internal edges}
+We describe the remaining equality calculation in more detail, since
+retaining one extra point here would invalidate the rank argument.
+Put
+\[
+ R=\{x\in B:\exists y\in B,\ xy=s\},\qquad Y=W\setminus R.
+\]
+Thus $R$ is nonempty by Lemma~\ref{lem:drystar}. We use $r=|R|$
+and $y=|Y|$. The following lemma collects the local restrictions
+on the two diameter fans.
+
+\begin{lemma}\label{lem:starcontacts}
+In the double star case with $R\ne\varnothing$,
+\begin{gather}
+  F\le1,\qquad M_{V,R}(s)\le4,\qquad M_{V,Y}(s)\le y+2,
+                                                    \label{eq:starcontacts}\\
+  3D<4s,\qquad
+  \delta^2+\sqrt3s\delta\le D^2-s^2,\qquad
+  M_W(\delta)\le w,\quad M_{V,B}(\delta)\le v.         \label{eq:starsmall}
+\end{gather}
+If $B=W$ and $M_V(\delta)>0$, a shortest pair consists of two
+leaves attached to the same centre.
+\end{lemma}
+\begin{proof}
+Each $s$-edge with both ends in $B$ crosses every diameter, so the
+two groups of diameter partners lie on opposite sides of its line.
+Within a group no two partners are at distance $s$, by the
+half-lens observation. This leaves only the pair allowed by
+\eqref{eq:fan}. The contact restriction at a diameter endpoint
+which shares a diameter partner with another endpoint is that it
+can meet at most one member of $R$ at distance $s$. To see the
+geometric obstruction, two such contacts would be the extremes on
+an arc about the endpoint, each with its own supporting disk. The
+shared diameter partner fixes the side on which each internal
+$s$-edge must cross the fan. Comparing the two extremes with these
+crossings gives incompatible orders. The oriented comparisons are
+the fan calculation identified in Appendix~\ref{app:correspondence}.
+There are at most four centres by \eqref{eq:starbounds}.
+
+A member of $Y$ can have at most two contacts in $V$, and if there
+are two they are the two extreme diameter partners of one centre.
+There is at most one such point per centre. Indeed two different
+points common to the same two circles would have squared separation
+at least $4s^2-D^2>s^2$ by \eqref{eq:gap}. This proves
+\eqref{eq:starcontacts}. Since $M_R(s)\le r-1$ by the forest
+argument, the other bounds would give $M(s)\le w+4$ in the absence
+of a double contact. But $n\ge w+4$. Thus there is a double contact.
+
+For a pair of partners separated by $l$ and such a contact at distance
+$d$ from the centre, the two heights on the bisector give
+\[
+         D^2-s^2=d^2+d\sqrt{4s^2-l^2}.
+\]
+Here $l\le s$ and $d\ge\delta$. This gives the second inequality
+of \eqref{eq:starsmall}. Projection of the crossing internal
+$s$-edge on the diameter direction gives $3D<4s$. Together the
+inequalities imply $8\delta<3s$. In the two supporting arcs at
+a point of $W$ there are then at most two possible shortest
+neighbours in $W$, and at a diameter endpoint at most one in
+$B$. The underlying angle comparisons use that two shortest
+neighbours seen from their common vertex subtend at least $\pi/3$.
+These are the short-distance estimates in
+Appendix~\ref{app:correspondence}. The same bounds applied to the
+two groups of leaves exclude a shortest pair in $V$ except within
+a single group when $B=W$.
+\end{proof}
+
+It follows that
+\begin{equation}\label{eq:starfive}
+ n+1\le M(s)\le 1+(r-1)+4+y+2=w+6,\qquad 4\le n-w\le5 .
+\end{equation}
+If $n-w=4$, then $B=W$ and there are just four diameter endpoints.
+By \eqref{eq:starsmall} we have $M_V(\delta)>0$, whereas there
+are no two leaves in a single group. Thus $n-w=5$ and every bound
+in \eqref{eq:starfive} is attained.
+
+\begin{lemma}\label{lem:starshape}
+We have $v=4$, $u=1$. The endpoints can be named $a,b,p,p'$ with
+\[
+ ab=ap=bp'=D,\qquad pp'=s,
+\]
+and there are $z,z'\in Y$ with $zb=zp=z'a=z'p'=s$.
+Furthermore $m\ge4$.
+\end{lemma}
+\begin{proof}
+If $B=W$, we would have $v=5$ and a shortest pair of leaves $p,p_1$
+at the same centre $a$. Equality in the shortest-edge count then
+forces every point of $W$ to have two shortest neighbours in $W$.
+We give the numerical contradiction for this case. The two extreme
+contacts give $x,y\in W$ with $ax=ay=s$ and $px=p_1y=\delta$.
+With $P=(p_1-p)\cdot(x-p)$ the two equal-chord projections give
+\[
+ \delta^2xy^2=(\delta^2-2P)^2,\qquad
+ 0\le\delta^2-2P\le9\delta^2/5 .
+\]
+The right-angle equality $P=0$ is excluded by the two supports.
+Consequently $xy>\delta$. For two points on one supporting
+$s$-circle the degree-two condition gives $2xy^2>7\delta^2$
+when $xy>\delta$. This contradicts the projection bound
+$xy^2\le81\delta^2/25$. The two-contact and degree-two calculations
+are included in the fifth-endpoint case of the formal proof.
+Thus $v=4$. The equality conditions in \eqref{eq:starfive}
+give the asserted labelling. Comparing $az,zp',bp$ and their
+reflections at the other fan gives at least four distinct lengths
+below $s$ (in the symmetric case $az<zp'<bp<t$). Thus $m\ge4$.
+\end{proof}
+
+\subsection{An enumeration of chord ranks}
+We detail the finite rank calculation used to bound $m$. Suppose
+a chain with $k$ steps has $k$ or $k+1$ possible chord lengths and
+satisfies the strict interval property of Lemma~\ref{lem:rankrow}.
+Write $r_{ij}$ for its chord ranks. Then
+\[
+                 \eta_{ij}=r_{ij}-(j-i)\in\{0,1\}\quad(i<j)
+\]
+is nondecreasing under inclusion of intervals. For any ordered
+quadruple of distinct indices $a,b,c,d$, the five ranks
+\[
+          r_{ab},r_{ac},r_{bc},r_{ad},r_{bd}
+\]
+together with the information whether $c,d$ are on the same side
+of the chord $ab$ determine $r_{cd}$. Indeed the first five lengths
+determine both triangles based on $ab$ up to reflection. Here we
+extend the ranks symmetrically to reversed pairs.
+
+\begin{lemma}\label{lem:sevenranks}
+On seven consecutive steps, either all one-step ranks are equal
+and all two-step ranks are $3$, or each consecutive triangle has
+rank triple
+\[
+                       (1,1,2),\quad(1,2,3),\quad(2,1,3)
+\]
+in order of its two sides and their spanning chord, and two
+consecutive two-step ranks are $2$. If the ranks are taken from
+the initial segment of the distance list of $X$ and the chain
+projects increasingly on a line, only the first alternative occurs.
+\end{lemma}
+\begin{proof}
+For the enumeration take $0\le i<7$ and let $b_i$ be the first
+$j>i$ with $\eta_{ij}=1$, or $8$ if none exists. Loop through
+the nondecreasing tuples $b_0,\ldots,b_6$ with $i+1\le b_i\le8$.
+There are 1430. For each tuple substitute
+$r_{ij}=j-i+\ind_{\{j\ge b_i\}}$. For the ordered quadruples
+in $\{0,\ldots,7\}$ reject a tuple when two identical five-rank
+lists with the same side condition yield different sixth ranks.
+To compute the side condition, test whether precisely one of $c,d$
+is strictly between $a,b$. Nineteen tuples remain. Two have
+constant one-step ranks, respectively $1$ and $2$, with all two-step
+ranks $3$. The other seventeen have the second pattern stated in
+the lemma. Both this enumeration and the two polynomial gcd counts
+above can be reproduced with integer and rational arithmetic in
+\mcode{tools/finite_checks.py} of~\cite{artifact}.
+
+Let $A_1<A_2<A_3$ be the first three lengths. The argument about
+three shortest neighbours in Lemma~\ref{lem:saturatedchain} gives
+$A_2^2\le(2+\sqrt3)A_1^2$. Two successive two-step ranks $2$
+give three equal steps $A_1$ with equal turning angles. The three-step
+chord then has length $(A_2^2-A_1^2)/A_1$ and rank at least three.
+Thus
+\[
+             A_1 A_3\le A_2^2-A_1^2,\qquad
+             A_3^2\le A_1^2+A_2^2+\sqrt3 A_1 A_2 .
+\]
+For the second inequality put $x=A_2/A_1$ and use
+$x^3-3x\le\sqrt3$ for $1<x\le\sqrt{2+\sqrt3}$.
+The cosine rule for each of the three rank triples now gives a
+turn of at least $\pi/6$. Six turns of the same sign would total
+at least $\pi$, impossible for a convex chain with strictly
+increasing projection.
+\end{proof}
+
+\subsection{The last four shorter lengths}
+\begin{lemma}\label{lem:starorder}
+In the configuration of Lemma~\ref{lem:starshape} one has $m=4$
+and $n=13$.
+\end{lemma}
+\begin{proof}
+Denote the four smallest lengths by $A_1<A_2<A_3<A_4$.
+In particular $A_1=\delta$. We will use
+\begin{align}
+ s&\le t+A_1,\qquad A_2^2\le sA_1,\label{eq:hole}\\
+ 3s\le8A_2&\quad\Longrightarrow\quad A_3^2\le(t+2A_1)A_1 .
+                                                     \label{eq:hole3}
+\end{align}
+For the first bound the point of $U$ has a shortest neighbour
+in $W$ by the shortest-edge count, and is within $t$ of that
+neighbour's $s$-partner. For the other bounds, if $3s\le8A_2$,
+the two offsets $az,bz'$ are shorter than $3s/8$ by the
+double-contact formula. Thus both are $A_1$. Comparing the two
+widths gives $bp=ap'$ and
+\begin{equation}\label{eq:symm}
+ A_1=az<zp'<bp<t,\quad bp^2=D(D-s),\qquad
+ D\cdot zp'^2=sA_1^2+s^2(D-s).
+\end{equation}
+These identities follow by projection on $ab$ and the perpendicular
+bisector of $bp$. Since $D-s\le A_1<s$, they give
+$A_2^2\le zp'^2\le sA_1$ and $A_3^2\le D(D-s)\le(t+2A_1)A_1$.
+When $3s>8A_2$, the bound $A_2<2A_1$ suffices.
+
+We first exclude a chain of $m$ steps as in Lemma~\ref{lem:rankrow}
+at a leaf edge in $W$. All its chords would have rank equal to
+their span. Write $C_i$ for the length of an $i$-step chord divided
+by $A_1$. All turns are equal and have the same sign, so
+\[
+ C_i=\frac{\sin(i\theta)}{\sin\theta},\qquad
+ C_2=2\cos\theta,\qquad C_i^2=1+C_{i-1}C_{i+1},
+\]
+where $2\theta$ is the exterior turn.
+By $C_2^2\le2+\sqrt3$ we have $\theta\ge\pi/12$. By strict
+increase and total turning less than $\pi$ we have
+$\theta<\pi/(2m-1)$, so $m\le6$.
+For $m=4,5,6$ one has
+\[
+                      8C_2>3(C_m+1),\qquad C_3^2>C_m+2 .
+\]
+For example $C_m$ is bounded above by
+$\sin(m\pi/12)/\sin(\pi/12)$, by monotonicity of the sine quotient.
+For $m=4$ use $C_2>1.8$ and $C_3=C_2^2-1$.
+For $m=5,6$ use $C_2>1.87$, and for the first comparison when
+$m=6$ use $C_2>1.91$. These are immediate from the upper bounds on
+$\theta$. The two inequalities contradict \eqref{eq:hole} and
+\eqref{eq:hole3}, since $t=A_1 C_m$. Thus each side has at most
+$m-1$ steps. As $w=n-5\ge2m$, both have exactly $m-1$ and
+\begin{equation}\label{eq:starodd}
+                              n=2m+5.
+\end{equation}
+
+We now include the other endpoint of a suitably chosen leaf edge.
+Every internal $s$-edge separates $z$ and $z'$ because their
+respective contacts $b,a$ are on opposite sides of it. The two
+arcs from $z$ to $z'$ in the convex order on $W$ therefore carry
+the endpoints of all these edges. Order both arcs from $z$.
+The orders of the endpoints of disjoint edges are reversed by
+crossing. Take an edge earliest on the first arc, and among these
+latest on the second. It has a leaf end, since two other edges
+sharing its two ends would not cross one another. On one of its
+two open sides neither endpoint has any further $s$-neighbour.
+Indeed any edge sharing the first end goes earlier on the second
+arc, and any sharing the second end goes later on the first. Since
+one of these possibilities is absent the assertion follows.
+
+On this side take the chain including both endpoints. It contains
+one of $z,z'$ internally, say $z$. It has $m$ steps and the
+interval property with $m+1$ lengths, the full chord having rank
+$m+1$. The proof of Lemma~\ref{lem:rankrow} applies at both ends
+by the choice of the side.
+
+We need the following local restriction at $z$. If the two steps
+there have length $A$ and the double step has length $B_0$ of rank
+at most three, then
+\begin{equation}\label{eq:blockcorner}
+    B_0^2>3A^2\quad\hbox{and}\quad
+    s^2(4A^2-B_0^2)\le4A^4
+              \quad\hbox{cannot hold together}.
+\end{equation}
+Here is the projection argument. Put $d=az$ and $h=bp$.
+The fan gives $d<h<s$. Take $z$ as origin and $a=(d,0)$.
+The centres $b,p$ are $(-u,\pm h/2)$ with $u>0$,
+$u^2+h^2/4=s^2$. For the two adjacent vertices choose the one
+$x=(R,L)$ of greater abscissa. Both abscissae are negative since
+the vertices are in the two disks about $b,p$. Thus
+\[
+ 4R^2\le4A^2-B_0^2,\qquad A^2+h|L|\le-2uR\le2A^2 .
+\]
+The left inequality follows by adding the two step vectors.
+It follows that $-2R<A$, $L^2>3A^2/4$, $3h^2<4A^2$ and
+\[
+                     d^2+A^2<ax^2<d^2+A^2+dA .
+\]
+If $A<d$, then $A,d,h$ are three different lengths below $B_0$.
+Otherwise $ax<B_0$, so below $B_0$ we have $d<h$ and
+$ax>\max(d,A)$. There is room for at most two lengths, forcing
+$A=d$ and $ax=h$, contrary to $3h^2<4A^2$.
+This proves \eqref{eq:blockcorner}.
+
+If all steps and all double steps separately have constant lengths
+$A,B_0$, the chain is a circular arc. Since $m\ge4$ and the total
+turn is less than $\pi$, the turn is less than $\pi/3$. Consequently
+$B_0^2>3A^2$, while the full chord $s$ is at most the circumdiameter
+$2A^2/\sqrt{4A^2-B_0^2}$. This contradicts \eqref{eq:blockcorner}.
+In particular $m\ge7$ is impossible by applying Lemma~\ref{lem:sevenranks}
+to overlapping seven-step intervals.
+
+For completeness we give the shorter enumerations. The same loop
+with $r_{0m}=m+1$ fixed gives the following counts. A constant row
+means the case just excluded.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&Initial&After congruences&Constant&Mixed&Exceptional\\\midrule
+5&131&17&5&8&4\\
+6&428&16&6&10&0\\\bottomrule
+\end{tabular}
+\end{center}
+In the mixed column each consecutive triangle has one of the three
+rank triples in Lemma~\ref{lem:sevenranks}. In addition there is
+either a run with step ranks $111$, double ranks $22$ and triple
+rank $3$, or a subsequence of five vertices, in one order or its
+reverse, with the lists $1121$, $233$, $44$ of step, double and
+triple ranks. These are tests on the enumerated matrices.
+
+Write $a_1=A_1,b_1=A_2,c_1=A_3,d_1=A_4$.
+Both runs give $a_1c_1=b_1^2-a_1^2$. For the first run this is the
+sine recurrence. In the second, let the successive exterior turns
+be $\alpha,\beta,\beta$. Then $b_1=2a_1\cos(\alpha/2)$, and the two
+equal triple chords give
+\[
+ 2b_1\cos(\alpha/4+\beta/2)=b_1+2a_1\cos\beta.
+\]
+Dividing by $4a_1\cos(\alpha/4+\beta/2)$ yields
+$\cos(\alpha/4-\beta/2)=\cos(\alpha/2)$. Thus $\beta=3\alpha/2$,
+giving the claimed identity.
+
+Every triangle in the mixed column consequently consists of chords
+spanning one, two or three equal angular steps on a circle whose
+one- and two-step lengths are $a_1,b_1$. The vertices lie on one
+such circle. Indeed, starting with the first edge, advance one or
+two angular steps as prescribed on a fixed circle, choosing the
+orientation of the chain. The turn and the two incident lengths
+determine each subsequent edge uniquely. Thus
+$s^2(4a_1^2-b_1^2)\le4a_1^4$. From $8a_1<3s$ and
+$b_1^2\le(2+\sqrt3)a_1^2$ we obtain
+\[
+ 55a_1^2<16b_1^2,\qquad 10s<39a_1,\qquad 3s\le8b_1 .
+\]
+The first bound gives $16c_1>39a_1$, whereas \eqref{eq:hole3}
+gives $c_1^2<(3.9+2)a_1^2$. This is impossible.
+
+For the four exceptional matrices the lists of ranks, with the
+full chord suppressed, are
+\[
+\begin{array}{cccc}
+12121&3333&444&55\\
+21212&3333&444&55\\
+11111&3223&434&55\\
+21112&3223&444&55 .
+\end{array}
+\]
+In the alternating cases the turn $\gamma$ is constant. The two
+triple chords have lengths $a_1+2b_1\cos\gamma$ and
+$b_1+2a_1\cos\gamma$, so $\gamma=\pi/3$, contradicting total
+turning less than $\pi$. For the other two rows the four vertices
+of indices $0,2,3,5$ form an isosceles trapezoid. Its diagonals give
+\[
+                          d_1^2=c_1^2+s a_1 .
+\]
+In the last row $a_1d_1=b_1^2-a_1^2$, so $d_1^2\le2b_1^2$ by
+$b_1^2\le(2+\sqrt3)a_1^2$. This contradicts $s a_1\ge b_1^2$
+and $c_1>b_1$. In the third row $a_1c_1=b_1^2-a_1^2$ and
+$c_1\le2a_1$, so $b_1^2\le3a_1^2$. For the first three step
+vectors $e_1,e_2,e_3$ we have $e_1\cdot e_3<e_2\cdot e_3$,
+since all three lengths are equal and their directions turn through
+less than $\pi$. Expanding gives
+\[
+        d_1^2-c_1^2<2b_1^2-3a_1^2\le b_1^2\le s a_1,
+\]
+a contradiction. Thus $m=4$ and \eqref{eq:starodd} gives $n=13$.
+\end{proof}
+
+\begin{lemma}\label{lem:bridge}
+The diameter graph on $V$ is not a double star.
+\end{lemma}
+\begin{proof}
+By the preceding lemmas we have $m=4$. Use the names of
+Lemma~\ref{lem:starshape}. We claim $bp=ap'$. Otherwise orient
+the labelling so that $ap'<bp$. The two heights on the bisectors
+give $bz'<az<ap'$. The marked chain with four steps has two
+halves of rank at most three, so $s\le 2A_3\le2ap'$. Substitution
+in the projection identity
+\[
+ (D^2-s^2+az^2)\,zp'^2=az^4+ap'^2(D^2-s^2-az^2)
+\]
+then gives $az<zp'<ap'$. For the lower bound subtract
+$(D^2-s^2+az^2)az^2$ and use
+$az<3s/8$ and $D^2-s^2>az^2+\sqrt3s\,az$ with weak inequality
+allowed in the latter bound. Equivalently it suffices that
+$ap'^2(1-az^2/(D^2-s^2))>az^2$.
+The upper bound follows from $az<ap'$. We have five lengths
+$bz'<az<zp'<ap'<bp$ below $s$, which is impossible.
+
+Now write $h=bp=ap'$. Equal widths give equal offsets. The
+symmetric calculation \eqref{eq:symm} shows that $az=bz'=\delta$,
+$zp'=A_2$ and $h=A_3$, since there are just four ranks. We have
+\[
+     h^2=D(D-s),\qquad DA_2^2=s\delta^2+s^2(D-s),\qquad
+     D\cdot zz'=s^2-\delta^2 .
+\]
+Choose $r_0\in R$ with $br_0=s$, possible by equality in
+\eqref{eq:starcontacts}. The last comparison on the two supporting
+arcs is
+\begin{equation}\label{eq:laststar}
+ A_2<zz',\qquad \max(h,zz')<zr_0<ar_0\le s,\qquad p'r_0\ge A_2 .
+\end{equation}
+For this comparison project $z,r_0$ on $bp'$. The projections,
+multiplied by $2D$, are $s^2+D^2-A_2^2$ and
+$s^2+D^2-p'r_0^2$, respectively. The side is determined by
+$pr_0<s$, since $r_0$ already meets $b$. The comparison of the
+heights, including exclusion of $p'r_0=\delta$, is the last
+fan projection in Appendix~\ref{app:correspondence}. Since $z\in Y$
+we have $zr_0<s$. There is only one rank below $s$ above $h$,
+so \eqref{eq:laststar} forces $zz'=h$ and $ar_0=s$.
+
+Since $3D<4s$ we have $h<D/2$. Now $s^2=Dh+\delta^2$ and
+$8\delta<3s$ give $55s^2<32D^2$ and hence $s<77D/100$.
+With $a=(0,0), b=(D,0)$ write
+\[
+      p'=((D-s)/2,\eta),\qquad r_0=(D/2,\xi).
+\]
+Then $4\eta^2=4D^2-(D+s)^2$, $4\xi^2=4s^2-D^2$ and
+$2\eta\xi=s^2+D(D-s)/2-p'r_0^2$. Since
+$s(D-s)\le A_2^2\le p'r_0^2\le s^2$, this requires
+\[
+ (4s^2-D^2)(4D^2-(D+s)^2)
+ \le4\big(s^2+D(D-s)/2-s(D-s)\big)^2.
+\]
+Put $x=4s-3D$. The left side minus the right side, multiplied by
+$64$, is
+\[
+ 11D^4-76D^3x-142D^2x^2-44Dx^3-5x^4>0,
+\]
+where the sign follows from $0<x<D/10$. This contradiction proves
+the lemma.
+\end{proof}

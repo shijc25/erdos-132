@@ -1,0 +1,103 @@
+\section{Quadratic loci on an acute chain}\label{sec:conics}
+The two-circle argument used pairs of grid points. For a noncircular
+conic we use triples of grid points and the orientation of the chain.
+
+\begin{lemma}\label{lem:affine}
+Let $a_1,a_2,a_3$ and $b_1,b_2,b_3$ be two noncollinear triples
+with the same orientation. All solutions of
+\begin{equation}\label{eq:matches}
+                     |p-a_i|=|q-b_i|,\qquad 1\le i\le3,
+\end{equation}
+satisfy $q=Lp+c$ for a fixed real matrix $L$ of positive determinant.
+Either this map is an orientation-preserving isometry or all such
+$p$ lie on the zero set of a nonzero polynomial of degree at most two.
+\end{lemma}
+\begin{proof}
+Square and subtract the first equation from the other two. The
+coefficient matrices have rows $a_i-a_1$ and $b_i-b_1$, $i=2,3$,
+and their determinants have the same sign. Solve for $q$ and
+substitute in the first equation. If the resulting polynomial
+vanishes identically, $L^\top L=I$ by its quadratic part.
+\end{proof}
+
+\begin{lemma}\label{lem:conic}
+Let $F$ be a polynomial of degree at most two whose zero set
+contains neither a line nor a circle. Suppose the two triples
+in Lemma~\ref{lem:affine} occur in increasing order on a single
+acute chain, with $a_1\ne b_1$. There are at most four ordered
+pairs of points of the chain lying on $F=0$ and satisfying
+\eqref{eq:matches}.
+\end{lemma}
+\begin{proof}
+If there are five such pairs, the five first coordinates $p$ are
+distinct by Lemma~\ref{lem:affine}, and no three are collinear.
+The space of quadratic polynomials vanishing on these five points
+has dimension one. Indeed for each of the five points a product
+of two linear equations can be made to vanish on the other four
+but not there, giving five independent evaluation functionals.
+Consequently for some $\mu,v\in\RR$,
+\[
+ F(Lp+c)=\mu F(p),\qquad |Lp+c-b_1|^2-|p-a_1|^2=vF(p)
+\]
+identically. The symmetric matrix of the homogenized conic is
+nonsingular. A singular real quadratic in three homogeneous
+variables gives a real pair of lines, a repeated line, or at most
+one real projective point, by diagonalization. All are excluded.
+Taking determinants in the first identity therefore gives
+$(\det L)^2=\mu^3$, so $\mu>0$.
+
+Let $A$ denote the symmetric matrix of the quadratic part of $F$.
+It is nonzero and nonscalar, since otherwise the zero set with
+these five points would contain a line or a circle. We have
+\begin{equation}\label{eq:conicmat}
+             L^\top A L=\mu A,\qquad L^\top L=I+vA .
+\end{equation}
+In an orthonormal eigenbasis of $A$ with eigenvalues $a\ne b$,
+write $L=Q\operatorname{diag}(\sqrt{1+va},\sqrt{1+vb})$ with
+$Q$ a rotation. Then $Q^\top A Q$ is diagonal. If the eigenlines
+are interchanged we have $b(1+va)=\mu a$ and $a(1+vb)=\mu b$,
+so $(1+\mu)(a-b)=0$. Thus both eigenlines are preserved.
+If $ab\ne0$, \eqref{eq:conicmat} gives $1+va=1+vb=\mu$.
+If just $a\ne0$, it gives $1+va=\mu=(\det L)^2=\mu^3$,
+and similarly if just $b\ne0$. In all cases $\mu=1$ and $L=\pm I$.
+
+When $L=I$, the identity $F(p+c)=F(p)$ forces $c=0$, since
+otherwise the translates of one zero give a whole line of zeros.
+The equal distances to three noncollinear observers then force
+$a_1=b_1$. When $L=-I$, the same argument with observers gives
+$a_i=c-b_i$ for all $i$. This reverses the order of the abscissae.
+Both possibilities are impossible.
+\end{proof}
+
+\begin{proposition}\label{prop:locus}
+A nonzero real polynomial of degree at most two vanishes on
+$o(n)$ points of an acute chain in $X$, uniformly in the polynomial.
+\end{proposition}
+\begin{proof}
+A line accounts for at most two points. A quadratic vanishing on
+a line factors into linear factors up to a constant, and one
+vanishing on a circle is a scalar multiple of its circle equation,
+for example by the five-point argument above. Use
+Proposition~\ref{prop:circles} in the latter case.
+In all remaining cases suppose $2N\gg n$ points of the chain lie
+on the conic. Take them in order, as $N$ observers $p_i$ followed
+by $N$ targets $a_j$. Write $L(i,j)=|p_i-a_j|$.
+
+Count the collisions $L(i,j)=L(i',j')$. There are $N^2$ with
+$j=j'$, since a column is injective. Regard $(j,j')$, $j\ne j'$,
+as grid points and $(i,i')$ as equations. The hits of one equation
+increase strictly in both coordinates when ordered by the first,
+since both rows are increasing. Grouping the target indices in
+intervals of $h$ consecutive indices, an equation meets at most
+$2\ceil{N/h}$ cells. Three distinct hits are ordered in both
+coordinates, so by Lemma~\ref{lem:conic} any triple of distinct
+grid points is hit by at most four equations. Count the first two
+hits in each cell directly and associate each later hit to the
+triple formed with the first two. Thus the collision count is
+at most
+\[
+                 N^2\bigl(1+4\ceil{N/h}+4h^4\bigr).
+\]
+Taking $h=\ceil{N^{1/5}}$ gives $o(N^3)$, whereas Cauchy--Schwarz
+gives at least $N^4/m\gg N^3$ collisions. This proves the claim.
+\end{proof}

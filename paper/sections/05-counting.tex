@@ -1,0 +1,227 @@
+\section{Counting the two longest non-diameter lengths}\label{sec:counting}
+
+In the forest case it is important to distinguish a point which participates
+in an $s$-edge inside $B$ from one which merely has an $s$-neighbour in $V$.
+Put
+\[
+ R=\{x\in B:\exists y\in B,\ xy=s\},\quad
+ Y=W\setminus R,\qquad C=V\cup R,\quad T=Y\cup U.
+\]
+Throughout the forest argument write $r=|R|$, $y=|Y|$, $c=|C|$.
+All $s$-neighbours of points of $Y$ lie in $V$.
+Every point of $U$ is at distance at most $t$ from every point of $X$.
+In particular $\diam T\le t$. Call $C$ the outer set and $T$ the inner
+set. These names refer to the partition just defined. Some points of $T$
+could be extreme in $X$.
+
+Let $j$ be the number of components of the diameter graph on $V$, $I$
+the number consisting of a single edge, and $H$ the vertices of degree
+at least two. Write $h=|H|$ and call these vertices hubs. Basic identities
+for the forest are
+\begin{equation}\label{eq:forest}
+ M(D)=v-j,\qquad M_H(D)=h+I-j,\qquad E:=v-2j-h\ge0 .
+\end{equation}
+Indeed each nontrivial tree on at least three vertices leaves a tree
+on its hubs after the leaves have been deleted, possibly a single vertex.
+Each tree on at least two vertices has at least two leaves. Thus $E$
+counts leaves in excess of two per component.
+
+\subsection{A common cyclic order}
+A \emph{base} in $C$ is a pair of mutual farthest points. Every point
+of $V$ has a diameter partner and every point of $R$ has an $s$-partner
+in $R$. As each partner supports a disk containing $X$, all of $C$ is
+in strictly convex position. Its bases are exactly the $D$-edges of $V$
+and the $s$-edges of $R$. Disjoint bases cross. Otherwise the two
+diagonals in the quadrilateral would each have length at most that of
+the shorter base, even though their sum exceeds the sum of the bases.
+Every base has a disjoint base. For a base in $R$ any diameter works.
+No diameter can meet both of the separated diameters from
+Proposition~\ref{prop:prelim}. In particular no base is a side of $C$.
+
+Fix a direction of traversal around $C$. For every $a\in C$ denote by
+$f(a)$ its last base partner and by $f^-(a)$ its first, encountered
+starting at $a$. If $p$ immediately follows $a$, set $b=f(a)$ and
+$x=f^-(p)$. When $b\ne x$ we call the step a \emph{jump}.
+Then $x$ immediately follows $b$ and the two bases $ab,px$ cross.
+We associate the ordered jump with the cross pair $ax$. Exchanging the
+two sides gives its partner jump with cross pair $bp$.
+
+\begin{lemma}\label{lem:jumps}
+If $m_R=M_B(s)=M_R(s)$, the number of directed jumps is
+$2j+2r-2m_R$.
+\end{lemma}
+\begin{proof}
+List the $c$ ordered pairs $(a,f(a))$ and their reversals.
+Every oriented base occurs in their union. If $b$ were not last at
+$a$ and $a$ were not last at $b$, two base edges continuing past those
+ends would be disjoint and fail to cross. For the same reason the
+ordered bases common to the two lists are precisely those followed
+by a jump. Indeed if the next base starts at $p$ and again ends at $b$,
+then $a$ is not last at $b$. Conversely, if $a$ is not last at $b$,
+the next vertex $p$ has to be a partner of $b$ by the crossing rule.
+The intersection thus has size $2c-2(M(D)+m_R)=2j+2r-2m_R$.
+\end{proof}
+
+\subsection{Frames}
+Call an $s$- or $t$-edge a long pair in this section. For an oriented
+base $pb$, let $a$ immediately precede $p$ and $x$ immediately follow
+$b$. A \emph{frame} at $pb$ has long pair $ax$ and two diagonals
+$ab,px$. Each diagonal is a base or has length $s$ past the last base
+partner in the relevant direction. In particular its length is $D$
+or $s$. The order fixes $a,x$ once $p,b$ are given.
+
+\begin{lemma}[Three possible locations]\label{lem:frame}
+A long pair in $C$ is an $s$-edge of $R$, a cross pair of a jump, or
+the long pair of a frame.
+\end{lemma}
+
+\begin{proof}
+Orient a nonbase $ax$ so that $x$ comes after some base partner
+$u$ of $a$ in the order starting at $a$. This is possible by the
+crossing rule. Indeed every base partner of $x$ is on the arc
+from $a$ to $x$ through $u$. Thus the same situation is obtained
+at $x$ in reverse order. Let $p$ follow $a$ and $b$ precede $x$.
+
+If $ab$ is not a base, we have the order $a,u,b,x$.
+A base partner $v'$ of $b$ lies between $a$ and $u$ or equals $u$.
+Using \eqref{eq:monge} for $a,v',b,x$ gives
+\[
+                 ab+v'x>ax+bv'\ge ax+v'x.
+\]
+Thus $ab>ax$, and the same argument applies to $px$ in reverse
+order. In particular for a nonbase of length $s$ both the indicated
+diagonals are bases. For a pair of length $t$, if $ab$ is not a
+base then $ab=s$, since $ab=D$ would make it a base. Applying the
+result just proved to $ab$ gives the base $pb$. The same conclusion
+holds if $px$ is not a base. Finally if $pb$ is not a base then
+$ab,px$ are bases and $ax,pb$ are not. The crossing rule at the
+two consecutive steps makes this precisely a jump.
+\end{proof}
+
+Let $P_0$ count directed jumps whose associated pair has length less
+than $t$. Write $B_D$ for the number of oriented diameter bases used
+by frames. Let $Z$ and $A_2$ count the \emph{unoriented} $s$-bases
+in $R$ used by frames in neither direction or in both directions,
+respectively. Then
+\begin{equation}\label{eq:outer}
+      M_C(s)+M_C(t)+P_0+Z\ \le\ 2j+2r+B_D+A_2.
+\end{equation}
+Indeed the three classes in Lemma~\ref{lem:frame} contribute at most
+\[
+      m_R,\qquad 2j+2r-2m_R-P_0,\qquad B_D+m_R-Z+A_2 ,
+\]
+respectively.
+
+\subsection{The two directions of a base}
+The transition at $D+t=2s$ can already be seen in one frame.
+Its diagonals have sum strictly larger than $pb+ax$. If $pb=D$ and
+$t\ge 2s-D$, at least one diagonal must itself be a diameter. This
+also applies at equality. For an $s$-base one needs an additional
+observation.
+
+\begin{lemma}[A doubly used $s$-base]\label{lem:double}
+If $A_2>0$, there are numbers $0<l_1,l_2\le s$ such that, with
+$\Delta=D^2+t^2-2s^2$,
+\begin{align}
+ s^2\Delta&=l_1^2l_2^2,\label{eq:d1}\\
+ (D^2-s^2)^2&=\Delta(4s^2-l_1^2-l_2^2+D^2-s^2).\label{eq:d2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $a,p,z$ and $y',b,x$ for the two triples of consecutive
+vertices around the ends of the doubly used base $pb$. All four
+wings $ab,zb,py',px$ have length $s$ since $p,b\in R$.
+If $ab$ is a base then $py'$ cannot be one as they do not cross. In this case $py'$ goes beyond a partner in the forward order
+from $y'$ and the reverse order from $p$. Its two adjacent bases
+include $ay'$. All of $a,p,b,y'$ would then belong to $R$,
+with $ab=pb=py'=ay'=s$. The diagonals of $a,p,y',b$ are $ay',pb$,
+contrary to \eqref{eq:monge}. Thus both wings are nonbases, and
+the same argument applies on the other side. Their ends in
+$\{a,y',z,x\}$ lie in $V$. The length-$s$ case gives
+$ay'=zx=D$, and $ax=y'z=t$ since neither can have length $s$
+with a nonbase wing.
+
+Subtracting the squared equalities $ay'=zx$ and $ax=zy'$ shows
+that the line of the midpoints of $az$ and $y'x$ is perpendicular
+to both segments. The midpoints differ, by convexity. Since $b$
+is equidistant from $a,z$ and $p$ from $y',x$, this line is $pb$.
+Put $l_1=ap$, $l_2=y'b$. In coordinates $p=(0,0)$, $b=(s,0)$
+we have
+\[
+ a=(l_1^2/(2s),u_1),\qquad y',x=(s-l_2^2/(2s),\ \pm u_2),
+ \qquad 4s^2u_i^2=l_i^2(4s^2-l_i^2),
+\]
+with the signs chosen so that $a,y'$ are on opposite sides.
+Adding the expressions for $ay'^2$ and $ax^2$ gives \eqref{eq:d1}.
+Squaring their difference and using \eqref{eq:d1} gives
+\eqref{eq:d2}.
+\end{proof}
+
+In particular $\Delta>0$. Since
+$(s^2-l_1^2)(s^2-l_2^2)\ge0$, one has $l_1^2+l_2^2\le s^2+\Delta$.
+The factor in parentheses in \eqref{eq:d2} is at least
+$4s^2-t^2>3s^2$. As $(D+s)^2<6s^2$ by Proposition~\ref{prop:prelim}, we obtain
+\[
+       \Delta<\frac{(D-s)^2(D+s)^2}{3s^2}<2(D-s)^2 .
+\]
+Equivalently, $t^2<(2s-D)^2$, and $D<2s$. Thus a doubly used
+$s$-base requires $t<2s-D$.
+
+\begin{proposition}\label{prop:outerhigh}
+When $t\ge2s-D$, one has
+\begin{equation}\label{eq:outerhigh}
+   M_C(s)+M_C(t)+P_0+Z+j+h+I\le2c.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The previous calculation gives $A_2=0$. On $V$ there are $2M(D)-v$
+oriented diameters that are not last at their starting vertex. There
+are equally many in the other direction. A used diameter frame has a
+diameter diagonal, so its base belongs to the union of the first list
+and the reversals of the second list. Each diameter joining two hubs
+contributes at least one overlap. Indeed such a diameter is last at
+at least one end for each direction of traversal, but it cannot be
+both first and last at either hub. The selected ends for the two
+directions must therefore be different. Consequently
+\[
+ B_D\le 2(2M(D)-v)-M_H(D)=M(D)+E-I .
+\]
+Substitution in \eqref{eq:outer} proves the proposition.
+\end{proof}
+
+\subsection{Interior edges}
+For $z\in T$ let $d_z$ be its $t$-degree in $T$. One repeatedly needs
+a sharper estimate than $M_T(t)\le |T|$.
+\begin{lemma}\label{lem:inner}
+\begin{equation}\label{eq:innershare}
+ 2M_T(t)\le\sum_{z\in Y}\min(2,d_z)
+                  +2\sum_{z\in U}\ind_{\{d_z>0\}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $K=Y\cup\{z\in U:d_z\ge2\}$. Every $z\in T$ has at most two
+$t$-neighbours in $K$. Otherwise choose three, $a,x,b$, in this order
+on a short arc of the circle with centre $z$ and radius $t$.
+Such an arc exists since $\diam T\le t$. The middle point cannot
+have another $t$-neighbour in $T$, by the disk observation. Thus
+$x\in Y$. It has an $s$-neighbour $v_0\in V$.
+
+Take $z$ as origin. Since $v_0x=s$ and $v_0a,v_0b\le s$, we have
+\[
+ v_0\cdot x=L=\tfrac12(\nn{v_0}^2+t^2-s^2),\qquad
+ v_0\cdot a,\ v_0\cdot b\ge L.
+\]
+Write $x=\alpha a+\beta b$ with $0<\alpha,\beta<1$ and
+$\alpha+\beta>1$. The upper bounds follow from the sine rule on the
+arc of angle at most $\pi/3$. If $L>0$ there is already a contradiction.
+Otherwise at least one of $v_0a,v_0b$ is at most $t$, since two
+different circles cannot meet in three points and there is no
+distance between $t$ and $s$. Say $v_0a\le t$. Then
+$v_0\cdot a\ge\nn{v_0}^2/2>0$, and $v_0\cdot x>\beta L\ge L$,
+again impossible.
+
+Summing degrees into $K$ gives at most $\sum_{z\in T}\min(2,d_z)$.
+The omitted ends are precisely the $U$-vertices with $d_z=1$,
+each counted once. Adding them gives \eqref{eq:innershare}.
+\end{proof}

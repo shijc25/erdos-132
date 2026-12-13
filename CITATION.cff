@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this formalization."
+type: software
+title: "Rare Distances in Finite Planar Point Sets and Erdős Problem #132"
+authors:
+  - family-names: Shi
+    given-names: Jiacheng
+version: 1.0.0
+date-released: 2026-12-13
+license: Apache-2.0
+repository-code: "https://github.com/shijc25/erdos-132"
+url: "https://github.com/shijc25/erdos-132/tree/v1.0.0"
+keywords:
+  - discrete geometry
+  - distance multiplicities
+  - Erdős problems
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Rare Distances in Finite Planar Point Sets and Erdős Problem #132"
+  authors:
+    - family-names: Shi
+      given-names: Jiacheng
+  year: 2026
+  version: 1.0.0
+  license: CC-BY-4.0
+  url: "https://github.com/shijc25/erdos-132/blob/v1.0.0/paper/main.pdf"
+  notes: "Preprint with a companion Lean 4 formalization."

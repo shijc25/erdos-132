@@ -1,0 +1,281 @@
+\section{Reductions at the two largest distances}\label{sec:prelim}
+Suppose, until the conclusion of Section~\ref{sec:finish}, that $n=|X|\ge5$
+and the diameter $D$ is the only rare distance. Equivalently,
+\begin{equation}\label{eq:bad}
+               M(d)\ge n+1\qquad(d\in\DD(X),\ d<D).
+\end{equation}
+Put $q=|\DD(X)|$ and $\delta=\min\DD(X)$. Counting all pairs gives
+\begin{equation}\label{eq:pair}
+  (q-1)(n+1)+M(D)\le\binom n2,\qquad
+                  (2q-n)(n+1)\le 2-2M(D).
+\end{equation}
+In particular $2q\le n$, strictly if there is more than one diameter.
+There is a second largest distance $s$ since $\binom n2>n$.
+We will call two disjoint diameters \emph{separated} if all four
+distances between their endpoints are less than $D$.
+
+\begin{proposition}\label{prop:prelim}
+Under \eqref{eq:bad} there are two separated diameters. Moreover,
+\[
+              4\le q<n/2,\qquad s^2+2\delta^2\le D^2<2s^2 .
+\]
+In particular $n\ge9$, and the third largest distance $t$ satisfies
+$\delta<t<s$.
+\end{proposition}
+
+\subsection{Common endpoints}
+Let $V$ be the set of endpoints of diameters and put
+\begin{equation}\label{eq:V}
+ B=X\setminus V,\qquad W=\{x\in B:\exists y\in X,\ xy=s\},
+       \qquad U=B\setminus W.
+\end{equation}
+We use lower case letters for cardinalities, for example $v=|V|$,
+$w=|W|$ and $u=|U|$. All points of $V$ are exposed in $X$. All points
+of $W$ are exposed in $B$, since every disk of radius $s$ centred
+in $X$ contains $B$.
+
+\begin{lemma}\label{lem:hub}
+No point lies on all the diameter edges as a common endpoint.
+\end{lemma}
+\begin{proof}
+Suppose all diameter edges have the endpoint $p$. Put $S=X\setminus\{p\}$,
+let $A$ consist of the endpoints of the $s$-edges in $S$, and put
+$P=\{x\in S:px=s\}$. Since $\diam S\le s$, the arc observation
+gives $|A\cap P|\le2$. Indeed, a point in this intersection has a
+second supporting disk centred in $S$. By Lemma~\ref{lem:hp},
+\[
+ n+1\le M(s)=M_S(s)+|P|\le |A|+|P|\le |S|+2=n+1.
+\]
+Consequently
+\begin{equation}\label{eq:saturated}
+             S=A\cup P,\quad |A\cap P|=2,\quad M_S(s)=|A|.
+\end{equation}
+Every diameter partner of $p$ belongs to $A$. Applying the arc
+observation on the circle of radius $D$ about $p$ gives at most
+two such partners. The two equality cases of \eqref{eq:saturated}
+are excluded in Lemma~\ref{lem:one-two} of Appendix~\ref{app:saturation}.
+\end{proof}
+
+\subsection{Two consequences of high multiplicity}
+\begin{lemma}\label{lem:zig}
+If $r>0$ and $M(r)>n$, then $r^2+2\delta^2\le D^2$.
+\end{lemma}
+\begin{proof}
+Delete vertices of degree at most one from the $r$-graph. The remaining
+graph still has more edges than vertices, hence a vertex $a$ with at
+least three neighbours. Among three of the rays to these neighbours
+there is a ray $ab$ whose line weakly separates the other two.
+If the three rays lie in a closed semicircle, take the middle one.
+Otherwise all three angular gaps are less than $\pi$ and any ray works.
+Choose an $r$-neighbour $y\ne a$ of $b$ and choose one of the other
+two neighbours $x$ of $a$ on the side opposite $y$, allowing equality
+on the line. Then $xa=ab=by=r$.
+
+Put $A=bx^2$, $B'=ay^2$, interchanging the ends of the path if
+necessary so that $A\le B'$. Projecting onto $ab$ and using the signs
+of the two heights gives
+\[
+ 2r^2(xy^2-r^2)=AB'+\sqrt{A(4r^2-A)B'(4r^2-B')}
+                  \ \ge\ AB'+A(4r^2-B')=4r^2 A.
+\]
+The last inequality follows from $A(4r^2-B')\le B'(4r^2-A)$.
+Since $A\ge\delta^2$, this proves the claim.
+\end{proof}
+
+Write $F=M_V(s)$ and $J=\{a\in V:\exists z\in W,\ az=s\}$.
+\begin{lemma}\label{lem:rim}
+If $M_B(s)=0$, then $n+1\le F+|J|+w$. If in addition
+$n\ge F+2|J|$, then $w\le n-6$.
+\end{lemma}
+\begin{proof}
+The first inequality is Lemma~\ref{lem:two-colour} between $J$ and
+$W$. Under the second hypothesis some $a\in J$ has three contacts
+in $W$. Since $W$ determines at most $q-2$ distances, Corollary~\ref{cor:twocontacts}
+gives $w<2(q-2)$. Now $2q<n$ by Lemma~\ref{lem:hub}.
+\end{proof}
+
+\subsection{Triangles and the distance spectrum}
+We record a useful uniqueness property. Fix $a,b$ with $ab=D$.
+There is at most one ordered pair $x,y$ for which
+\begin{equation}\label{eq:fan}
+                  ax=by=D,\quad xy=s,\quad x\ne b,\quad y\ne a .
+\end{equation}
+In fact the crossing of $ax$ and $by$ puts $x,y$ on the same side
+of $ab$, with their directions about $a$ in the order $b,x,y$ or
+its reverse. If another diameter partner $z$ of $a$ lies between
+$b$ and $x$ in this order, \eqref{eq:monge} gives $zy>xy$ from
+$ax+zy>az+xy$. Then $zy=D$, giving a four-cycle of diameters.
+Such a cycle is impossible since both opposite edge pairs would
+have to cross. Thus $x$ must be the first partner after $b$ on that side.
+The argument at $b$ fixes $y$. Solutions on opposite sides would
+give disjoint diameters on opposite sides of $ab$.
+
+\begin{lemma}\label{lem:notriangle}
+The diameter graph has no triangle.
+\end{lemma}
+\begin{proof}
+Suppose that $a,b,c$ form a diameter triangle. Every other diameter
+has one endpoint in the triangle, since its line cannot separate the
+ends of all three sides. Nor is there an $s$-edge inside $B$. Such
+an edge would have to cross each of the three sides, by applying
+\eqref{eq:monge} to the four exposed endpoints. Here the endpoints
+in $B$ are exposed in $X$ by their mutual disks of radius $s$.
+Each vertex outside the triangle in $V$ has just one diameter partner,
+by Lemma~\ref{lem:hp}. It lies strictly between the two triangular
+partners on that partner's short arc. The arc observation gives
+$J\subseteq\{a,b,c\}$.
+
+Every $s$-edge in $V$ is accounted for by \eqref{eq:fan} on one of
+the three sides. The only obstruction would be two leaves with the
+same diameter partner and mutual distance $s$. A disk of radius $s$
+about either leaf contains the other two triangle vertices and cannot
+support the second leaf between them. Thus $F\le3$. If $n\ge9$,
+Lemma~\ref{lem:rim} gives $n+1\le 3+3+n-6$, a contradiction.
+
+Suppose $n\le8$, so $q\le3$. Each pair of triangle vertices has
+at most one common $s$-neighbour in $B$. Of the two possible circle
+intersections, the one opposite the third vertex has distance
+$\sqrt3D/2+\sqrt{s^2-D^2/4}>s$ from it. With no leaves we get
+$M(s)\le w+3\le n$. If there is a leaf, all distances within $W$
+and from $W$ to this leaf lie below $s$. Since there is at most one
+such distance, $w\le2$. The common-neighbour bound gives at most
+four edges from $W$ to the triangle. Thus $M(s)\le7$, impossible
+for $n\ge7$. For $n=5,6$ we have $q\le2$, forcing $W$ empty in
+the presence of the leaf, again impossible.
+\end{proof}
+
+We shall use two planar identities. For any four points,
+\begin{equation}\label{eq:four}
+ ab^2+cd^2+\nn{a+b-c-d}^2=ac^2+ad^2+bc^2+bd^2 .
+\end{equation}
+The second identity will also be useful in Section~\ref{sec:finish}.
+
+\begin{lemma}\label{lem:equi}
+Let $a,b,c$ form an equilateral triangle of side $s$, and put
+$(P,Q,R)=(xa^2,xb^2,xc^2)$. Then
+\begin{equation}\label{eq:equi}
+ (P-Q)^2+(Q-R)^2+(R-P)^2=2s^2(P+Q+R-s^2).
+\end{equation}
+Two distinct points whose triples are cyclic permutations of one
+another are at squared distance $P+Q+R-s^2$.
+\end{lemma}
+\begin{proof}
+Put the centroid at the origin. The vertex vectors $v_i$ satisfy
+$\sum v_i=0$, $\nn{v_i}^2=s^2/3$ and
+$\sum v_i v_i^{\mathsf T}=(s^2/2)I$. Substituting
+$\nn x^2+s^2/3-2x\cdot v_i$ gives \eqref{eq:equi}.
+The triple determines $x$ by subtraction. Cyclic permutations
+rotate $x$ by multiples of $120^\circ$, and a nonzero displacement
+has square $3\nn x^2=P+Q+R-s^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:prelim}]
+A family of pairwise incident edges without a common endpoint is a
+triangle. Thus Lemmas~\ref{lem:hub} and~\ref{lem:notriangle} give
+disjoint diameters $ab,cd$. At most one of the four cross pairs
+is a diameter, since otherwise there would be a triangle or a
+four-cycle. Hence \eqref{eq:four} gives $2D^2\le D^2+3s^2$.
+Equality would give common midpoints, forcing equal opposite sides
+with exactly one side of length $D$. Consequently
+\begin{equation}\label{eq:gap}
+                  s^2+2\delta^2\le D^2<3s^2
+\end{equation}
+by Lemma~\ref{lem:zig}. In particular $\delta<s$.
+
+If $q=3$, put $d=\delta^2$, $S=s^2$, $L=D^2$.
+Thus $0<d<S$ and $S+2d\le L<3S$. There is a point with three $s$-neighbours.
+Unless there is an equilateral triangle of side $s$, the mutual squared
+distances of these neighbours lie in $\{d,L\}$, so two coincide.
+Write $A$ for the repeated squared length and $B$ for the remaining one.
+The circumradius formula gives $S(4A-B)=A^2$. If $A=L$, the left
+side is at least $3SL>L^2$. If $A=d$, the choice $B=d$ is impossible,
+and $B=L$ gives $S(4d-L)-d^2\le -(S-d)^2<0$.
+
+Fix such an equilateral triangle. Substituting in \eqref{eq:equi} leaves
+the following possibilities for an additional point, up to cyclic
+permutation.
+\[
+ (d,d,d),\quad (d,d,S),\quad (d,S,L),\quad (d,L,S),\quad (d,L,L).
+\]
+For example $(d,d,L)$ would require
+$L(L-S-2d)+(S-d)^2=0$, and $(S,S,L)$ would require $L=3S$.
+The first two displayed types cannot coexist, as they require $S=3d$
+and $S^2-4dS+d^2=0$, respectively. The third and fifth cannot coexist
+either, by subtraction of their identities, which would give $d(L-S)=0$.
+For each of the last three types two different representatives would
+have squared distance greater than $L$. For the second type they would
+have squared distance $2d$, excluded by its equation and $L\ge S+2d$.
+Thus there are at most three further points. This contradicts $2q<n$
+when $q=3$.
+
+We have proved $q\ge4$, whence $n\ge9$ by \eqref{eq:pair}.
+Suppose now that every two disjoint diameters have a diameter joining
+their endpoints. All edges lie in one component. A path of four
+edges must close to a pentagon, since the end edges must be joined
+and there is no triangle or four-cycle. No extra edge can be
+attached to such a pentagon. Indeed an edge from a new vertex to a
+cycle vertex would have to be linked to the opposite side, producing
+a triangle or four-cycle. In the absence of a four-edge path, the
+component is a double star, since we already have a three-edge path.
+Lemma~\ref{lem:barefive} below excludes the pentagon without leaves,
+and Lemma~\ref{lem:bridge} of Appendix~\ref{app:saturation} excludes
+the double star. Thus separated diameters exist.
+
+For separated diameters \eqref{eq:four} gives $2D^2\le4s^2$.
+Equality requires coincident midpoints and four equal sides, hence
+a square. Lemma~\ref{lem:square} of Appendix~\ref{app:saturation}
+excludes equality.
+\end{proof}
+
+\begin{lemma}\label{lem:width}
+If the diameter graph is not bipartite, then $\diam B\le 2s-D$
+whenever $B$ is nonempty.
+\end{lemma}
+\begin{proof}
+Here $2s>D$ follows already from \eqref{eq:gap}. If $x,y\in B$ have
+$xy>2s-D$, extend $xy$ equally at both ends to length $D$. Each new
+endpoint is at distance at most $s+(D-xy)/2<D$ from every old point.
+Every old diameter must cross this new diameter. Its endpoints
+are therefore separated by the line $xy$, giving a two-colouring.
+\end{proof}
+
+\begin{lemma}\label{lem:barefive}
+The diameter graph on $V$ cannot be a pentagon.
+\end{lemma}
+\begin{proof}
+Write $t$ for the third largest distance. We use only \eqref{eq:gap}
+and the already established inequalities $4\le q<n/2$.
+By Lemma~\ref{lem:width}, all $s$-edges from $W$ go to $V$.
+The contact calculation of Lemma~\ref{lem:pentagonsupport}
+in Appendix~\ref{app:odd} gives $F\le2$ and $t>2s-D$ in this case.
+Thus $B$ uses at most $q-3$ distances. Now $w\le2(q-3)+1$
+by Proposition~\ref{prop:altman}. Equality is impossible.
+Indeed $W$ would be an odd extremal polygon in the set $B$,
+which is strictly larger since $n-5>2(q-3)+1$.
+The odd equality argument of Lemma~\ref{lem:oddextension}
+excludes such an extension. Hence $w\le n-7$, whereas
+$n+1\le F+w+|J|\le2+w+5$ by Lemma~\ref{lem:rim}.
+\end{proof}
+
+\begin{lemma}\label{lem:oddextension}
+Let $A$ be a strictly convex set of $2m+1$ points with $m\ge1$
+distinct distances. No further point can be added without increasing
+the number of distances.
+\end{lemma}
+\begin{proof}
+Write the vertices as $p_i$ in cyclic order. In the proof of
+Proposition~\ref{prop:altman} we saw that the chords of span $m$
+are diameters of $A$. For $0<j<k\le m$ apply \eqref{eq:monge}
+to the indices $0,j,k,k+m$. Since $p_k p_{k+m}$ is a diameter,
+$p_0p_j<p_0p_k$. Thus the list of $m$ lengths in either direction
+from each vertex is precisely the increasing list of distances.
+In particular the sum of squared distances from a vertex to all
+vertices is constant. Subtracting the corresponding sum from the
+centroid shows that $A$ is cocircular.
+
+Any added point would be equidistant from at least three vertices
+and hence would be the centre. If the radius were one of the $m$
+distances, each vertex would have both its rotations by $\pm\pi/3$
+in $A$, in particular its antipode. The largest distance would then
+occur just once at that vertex, a contradiction.
+\end{proof}

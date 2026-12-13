@@ -1,0 +1,24 @@
+Rare distances in finite planar point sets and Erdős problem #132
+Copyright 2026 Jiacheng Shi
+
+The Lean code and software are distributed under the Apache License 2.0.
+The paper is distributed separately under CC BY 4.0.
+
+Erdos132.lean includes the definitions and statement contributed by
+YourFriendPollux and adapts convex-layer arguments contributed by sanchan
+to Left to Solve (https://lefttosolve.com).
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+https://github.com/lefttosolve2/open-math-agents
+The definitions, reduction lemmas and proofs have been assembled and
+adapted into one standalone module.
+
+The elementary coordinate, pair-counting and diameter arguments include
+adaptations of Tomasz Tarłowski's Matematyka/Erdos132.lean, Apache-2.0.
+https://github.com/tomasztarlowski/erdos-132-rare-distances/tree/02b416b5bbc2e55a66db722bdabc8ae50c541133
+
+The common-centre and ordered-block method builds on mathematical work
+of Rohan Gupta, acknowledged in the manuscript and in Erdos132.lean.
+https://github.com/rohanisgupta/erdos132-large-n/tree/f0bce0654656855f15f1071913e5b614c43530a9
+
+All changes to the adapted portions in this distribution are by Jiacheng
+Shi with extensive AI assistance as disclosed in the manuscript.

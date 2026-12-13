@@ -1,0 +1,307 @@
+\section{Cycles of diameters}\label{sec:cycle}
+
+\begin{proposition}\label{prop:forest}
+Under \eqref{eq:bad} the diameter graph is a forest.
+\end{proposition}
+Suppose that $m$ vertices form a simple cycle of diameters and
+denote their set by $C_0$. We use both their order on the convex
+hull and their order in the cycle. In the latter order the vertices
+other than the ends of any given edge alternate between the two open
+sides of that edge. If $m$ were even, each edge would therefore join
+opposite vertices in convex order, impossible at a vertex of degree
+two. If $m=2k+1$, each edge joins vertices $k$ steps apart in one of
+the two directions. All such chords occur.
+
+Every further diameter has an endpoint in $C_0$, since otherwise its
+line would two-colour this odd cycle. A new vertex cannot have two
+partners on the cycle, by Lemma~\ref{lem:hp} applied to $m+1$ points.
+Consequently the other $r_0=v-m$ vertices of $V$ are leaves.
+Write $b_0$ for the number of cycle vertices bearing leaves. No
+assumption is made about the number of points in $B$.
+
+\subsection{Contacts on the cycle}
+By Lemma~\ref{lem:width}, all $s$-neighbours of points of $W$
+are in $V$. At each cycle vertex $a$ the two cycle partners
+$b,c$ are the extreme diameter partners. Otherwise one of them
+would be interior to the short arc and have no other diameter
+partner. Thus no leaf can meet a point of $W$ at distance $s$,
+again by the arc observation.
+
+Let $z_a$ be the nearer to $a$ of the two intersections of the
+circles of radius $s$ about $b,c$. Call $a$ \emph{marked} if
+$z_a\in B$. Put $h_a=bc$ and $d_a=az_a$. The two heights on
+the perpendicular bisector give
+\begin{equation}\label{eq:inset}
+ d_a=\sqrt{D^2-h_a^2/4}-\sqrt{s^2-h_a^2/4},\qquad
+ (D^2-s^2-d_a^2)^2=(4s^2-h_a^2)d_a^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:marks}
+Every $z\in W$ has at most two $s$-neighbours. Double contacts
+are precisely the $z_a$ at the marked vertices and are distinct.
+If $e$ vertices are marked, and $k_0$ distinct values of $h_a$ occur
+there, then
+\begin{gather}
+ m+r_0+u+1\le F+e,\qquad
+ F\le\min(m,M_{C_0}(s)+2b_0),\qquad e+b_0\le m, \label{eq:marks}\\
+ t>2s-D,\qquad s^2(D^2-s^2)<4D^2(s^2-t^2),\qquad
+                        2k_0+1\le q .              \label{eq:wheelgap}
+\end{gather}
+\end{lemma}
+\begin{proof}
+We use the disk and chord comparisons of
+Lemma~\ref{lem:wheelcontacts} in Appendix~\ref{app:odd}. The two
+possible ends of the contact arc at each vertex give exactly
+the asserted double contacts. Thus $M(s)=F+w+e$, giving the
+first inequality. Each $s$-edge within $V$ occurs as $xy$ on a
+walk $x,a,a',y$ of diameters with $a,a'\in C_0$. By
+\eqref{eq:fan} at most one such edge uses each middle edge $aa'$.
+If a leaf occurs then $a$ or $a'$ bears a leaf. This proves both
+bounds on $F$. Each vertex of $V$ has at most two
+$s$-neighbours in $V$, one just beyond each extreme diameter
+partner in cyclic order, by the comparison in
+Lemma~\ref{lem:frame} applied to $V$ alone. If all these edges
+avoided the marked vertices, we would have $F\le v-e$.
+Thus an $s$-edge is incident to a marked vertex, which gives $t>2s-D$ by the contact
+comparison. Hence all distances in $B$ are strictly below $t$.
+
+The second bound in \eqref{eq:wheelgap} follows by also counting
+the contacts at $t$, as in Lemma~\ref{lem:wheelcontacts}. It
+implies that a marked vertex cannot bear a leaf. Finally $d_a$
+is strictly increasing in $h_a$, and the offsets $d_a$ of marked
+vertices are smaller than every distance in $C_0$. Counting the
+widths, the offsets and $D$ proves the last inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:five}
+The cycle has at least seven vertices.
+\end{lemma}
+\begin{proof}
+Triangles were excluded in Lemma~\ref{lem:notriangle}. Suppose $m=5$.
+The $s$-edges on $C_0$ form a matching, so $M_{C_0}(s)\le2$.
+By \eqref{eq:marks},
+\[
+                   r_0+u\le\min(4-b_0,1+b_0)\le2 .
+\]
+The case $r_0=0$ was excluded in Lemma~\ref{lem:barefive}.
+Lemma~\ref{lem:pentagonsupport} gives $q\le6$ and excludes
+$b_0=1$, $r_0+u=2$ by finding three different marked widths.
+Consequently $u=0$ and $1\le r_0=b_0\le2$.
+
+Now $W=B$ and $w=n-5-r_0\ge 2(q-3)$. The shortest-distance
+bounds of Lemma~\ref{lem:pentagonsupport} give
+\[
+ M(\delta)\le w+1+e+r_0+\binom{r_0}{2}
+ \le w+1+5+\binom{r_0}{2}\le w+5+r_0=n,
+\]
+contrary to \eqref{eq:bad}.
+\end{proof}
+
+\subsection{The sum of the openings}
+Let $\theta_a$ be the angle between the two cycle partners at $a$.
+Each angle is positive and at most $\pi/3$. We have
+\begin{equation}\label{eq:turn}
+      \sum_{a\in C_0}\theta_a=\pi,\qquad
+      2D\cos(\pi/m)\le D+s .
+\end{equation}
+Indeed the step-$k$ traversal of the convex $(2k+1)$-gon has
+turning number $k$. This follows, for instance, by recording the
+direction of each secant between vertices $k$ steps apart. As the
+starting vertex goes round the boundary once in boundary order,
+these directions make one full turn. In step-$k$ order they
+therefore turn through $2k\pi$, each local turn being
+$\pi-\theta_a$. Choose two successive openings in diameter order
+with sum at most $2\pi/m$. The sum of the first and last vectors
+of the corresponding three-edge walk has norm
+$2D\cos((\theta_a+\theta_{a'})/2)$. It is the difference of the
+three-edge chord and the middle vector. The chord is at most $s$,
+since it cannot be a diameter. This proves \eqref{eq:turn}.
+In particular $s>4D/5$ for $m\ge7$.
+
+\subsection{Counting two lengths on the same cycle}
+For an oriented cycle edge $ab$ put
+\[
+     S_{ab}=\{(z,y)\in W\times V:az=s,\ by=D,\ zy=t\}.
+\]
+Let $i_a$ be the number of nonempty $S_{ab}$ as $b$ ranges over
+the two cycle neighbours of $a$, and let $j_a$ count the points
+of $W$ whose only contact at distance $s$ is $a$. Call $a$
+\emph{full} if $i_a=2$ and $j_a=0$. Put
+\[
+ K=\#\{a:a\text{ is full}\},\qquad
+ L=\#\{a:i_a\le j_a\},\qquad
+ U_i=\{z\in U:\#\{a\in C_0:za=t\}=i\}.
+\]
+
+\begin{lemma}\label{lem:joint}
+One has
+\begin{equation}\label{eq:full}
+                2+L+|U_1|+2|U_0|\le K .
+\end{equation}
+There are angles $\alpha,\beta$ such that the openings at the
+predecessor, the vertex itself and the successor of any full vertex
+are $\alpha,\beta,\alpha$, respectively. Put
+\[
+ h=2D\sin(\alpha/2),\quad P=\sqrt{D^2-h^2/4},\quad Q=\sqrt{s^2-h^2/4}.
+\]
+Then
+\begin{align}
+ D^2-s^2&=2D^2\big(\cos\alpha+\cos\beta-\cos(\alpha+\beta)-1\big),
+                                                       \label{eq:deficit}\\
+ D^2-2s^2+t^2&=2(P-Q)h\sin(\alpha+\beta)>2(P-Q)^2,\qquad
+ \delta\le P-Q .                                    \label{eq:profile}
+\end{align}
+\end{lemma}
+\begin{proof}
+Here are the terms of the joint count. For an oriented edge $ab$
+write $E_{ab}=1$ if there are $x,x',y$ with $ax=ax'=by=D$,
+$xy=s$ and $x'y=t$, with $x,x'\ne b$ and $y\ne a$.
+Otherwise put $E_{ab}=0$. Let $E=\sum E_{ab}$ and let $E'$ count
+the orientations for which $|S_{ab}|=2$. The local comparisons
+of Lemma~\ref{lem:cyclecost} give
+\begin{align*}
+ M_V(s)+M_V(t)&\le m+E,& E+E'&\le 2r_0,\\
+ M_{W,V}(t)&\le \sum_{a\in C_0} i_a+E',&
+ M_{U,V}(t)&=2u-|U_1|-2|U_0|.
+\end{align*}
+There are no $s$- or $t$-edges in $B$. The contribution
+$M_{W,V}(s)$ is $2w-\sum j_a$. Add the four edge counts and
+use $M(s)+M(t)\ge2n+2$ and $n=m+r_0+w+u$. This gives
+\[
+           m+2+|U_1|+2|U_0|\le\sum_{a\in C_0}(i_a-j_a)
+                              \le m+K-L,
+\]
+as asserted.
+
+At a full vertex the two contributing $s$-contacts are double
+contacts. The adjacent vertices are marked, and the corresponding
+three-edge chords have length $s$. Squaring the sum of the three
+edge vectors gives \eqref{eq:deficit} for the central opening
+and each adjacent one. The right side strictly increases with either
+angle in the range in question, since
+$\sin(x+y)-\sin x=2\sin(y/2)\cos(x+y/2)>0$ in the interior.
+Thus the two adjacent angles agree. Projection of either contact
+on the bisector gives the first equality in \eqref{eq:profile}.
+The comparison of two such projections in Lemma~\ref{lem:cyclecost}
+shows that $h$ is the same at all full vertices and gives the
+strict inequality. Then \eqref{eq:deficit} also fixes $\beta$.
+The last bound follows from \eqref{eq:inset} at a marked neighbour.
+\end{proof}
+
+\begin{lemma}\label{lem:seven}
+The pattern of Lemma~\ref{lem:joint} satisfies
+\[
+                  s^2-t^2+\delta^2\le\sqrt3\,s\delta,\qquad m=7 .
+\]
+\end{lemma}
+\begin{proof}
+Apply the shortest-distance count of Lemma~\ref{lem:angles} in
+Appendix~\ref{app:odd}. In the opposite range, points of $U$
+at distance $\delta$ from corners belonging to different neighbours
+of full vertices must be more than $\delta$ apart. The degree count
+then requires at least fourteen such cycle neighbours.
+Thus $\alpha\le\pi/14$ by \eqref{eq:turn}. Substitution in the
+corner comparison strengthens the separation to more than $2\delta$,
+so no point of $U$ can be a shortest neighbour of two such points.
+This violates the same degree count. In the remaining range,
+Lemma~\ref{lem:angles} excludes $m\ge9$. Now use Lemma~\ref{lem:five}
+and oddness.
+\end{proof}
+
+
+\subsection{Closing the seven-edge walk}
+\begin{proof}[Proof of Proposition~\ref{prop:forest}]
+Use Lemma~\ref{lem:seven}. Set $w_0=2\sin(\alpha/2)$ and
+$A=D^2-s^2$, $A'=s^2-t^2$. By the opening estimates in
+Lemma~\ref{lem:angles} we have
+\begin{align}
+ &\alpha+\beta<\pi/2,\quad 6\delta<7(D-s),\label{eq:sevenaux}\\
+ &\alpha=\beta\quad\Longrightarrow\quad 0.349\le\alpha<\pi/7,
+   \qquad
+ \alpha\ne\beta\quad\Longrightarrow\quad 2t^2-t\delta\le D^2.
+                                                        \label{eq:sevenscale}
+\end{align}
+All terminating decimals used in inequalities denote rationals.
+Write the directed unit edge vectors in the order of the diameter
+cycle, with successive turns $\pi-\theta_i$. Their sum is zero.
+For five successive openings $\alpha,\beta,\alpha,\beta,\alpha$,
+group the corresponding six vectors into three consecutive pairs.
+Each pair has resultant of length $w_0$ and the successive resultants
+turn by $-(\alpha+\beta)$ modulo $2\pi$. Thus
+\begin{equation}\label{eq:sevenalt}
+                w_0(1+2\cos(\alpha+\beta))=1 .
+\end{equation}
+
+Suppose first that $\alpha=\beta$. The two full vertices give
+at least four consecutive equal openings. If there are five, multiply
+\eqref{eq:sevenalt} by $\cos(\alpha/2)$ to obtain
+$\sin(3\alpha)=\cos(\alpha/2)$, contrary to \eqref{eq:sevenscale}.
+For four such openings, both flanking openings $x,y$ therefore
+differ from $\alpha$. Each of the associated three-edge chords
+has length at most $t$, by strict monotonicity in \eqref{eq:deficit}.
+In \eqref{eq:profile} use $h\le0.449D$, $P\ge0.974D$,
+$Q\ge0.767D$ and $\sin(2\alpha)\le0.8$. We obtain
+\[
+             (A-A')/A=2h\sin(2\alpha)/(P+Q)<0.42 .
+\]
+For fixed $\alpha$, the right side of \eqref{eq:deficit} as a
+function of the other angle is concave and vanishes at zero.
+It is at least $A+A'>1.58A$ at $x$ and $y$, whence
+$x,y>1.58\alpha$. Projection of the five vectors through the
+four equal openings on their middle vector gives
+$1-2\cos\alpha+2\cos(2\alpha)$. The other two vectors have
+resultant of length at most the remaining opening $\eta$. Hence
+\[
+ \pi>7.16\alpha+1-2\cos\alpha+2\cos(2\alpha)
+       =7.16\alpha+1-3w_0^2+w_0^4>\pi ,
+\]
+where the last inequality follows from
+$0.34\le w_0\le\alpha$ and $0.349\le\alpha\le0.449$.
+
+Now $\alpha\ne\beta$, so no two full vertices are consecutive.
+Suppose that two are at separation two. The five openings in
+\eqref{eq:sevenalt} occur, and each of the two others is at least
+$\beta$, by \eqref{eq:deficit}. Thus $4(\alpha+\beta)-\alpha\le\pi$.
+In succession this gives $\alpha+\beta\le\pi/3$, $w_0\le1/2$,
+$\alpha\le\pi/6$, $\alpha+\beta\le0.917$ and $w_0\le0.46$.
+Now $P\ge0.97D$, $Q\ge0.76D$, $\sin(\alpha+\beta)\le0.8$,
+so \eqref{eq:profile} gives $27A<50A'$.
+
+In these ranges a vertex between two full vertices contributes to
+$L$. Indeed, the two slots at this vertex, if occupied, require
+single contacts. If their number exceeds that of single contacts,
+both use the same point $z$. With $d,b,a,c,u'$ the five successive
+cycle vertices and $a$ the middle one, this requires
+\[
+     az=s,\qquad zd=zu'=t,\qquad ad=au',\qquad cd=bu'=s .
+\]
+The perpendicular bisector comparison in
+Lemma~\ref{lem:cyclecost} gives $50A'\le27A$.
+Consequently $L\ge1$. If $p$ is the size of the union of the
+neighbour sets of full vertices, counting these neighbours with
+multiplicity gives $2K\le p+L$. But $K\ge L+2$ by \eqref{eq:full},
+so $p\ge K+2$ and $p+K\ge8$, impossible.
+
+It remains to consider separation three. Six consecutive openings
+are $\alpha,\beta,\alpha,\alpha,\beta,\alpha$.
+Project the seven vectors on the central vector. We obtain
+\[
+ 2\cos(2\alpha+\beta)-2\cos(\alpha+\beta)+2\cos\alpha-1=0,
+ \qquad 1-w_0^2=2w_0\sin(3\alpha/2+\beta).
+\]
+The adjacent $\alpha$'s give $t\ge D(1-w_0^2)$ by the three-edge
+chord formula and $\alpha\ne\beta$. If $w_0\le0.47$, then
+$t\ge0.779D$ and $\delta\le0.234D$ by \eqref{eq:sevenaux},
+contrary to \eqref{eq:sevenscale}. Otherwise put
+$\phi=3\alpha/2+\beta<\pi/2$. The sine equation gives
+$\cos\phi\ge0.558$. Eliminating $\sin\phi$ in \eqref{eq:deficit}
+gives, for $0.47\le k'\le w_0$,
+\begin{align*}
+ A/D^2&=(1-w_0^2)\cos\alpha-2w_0\cos\phi\sin\alpha-w_0^2\\
+      &\le(1-k'^2)(1-k'^2/2)-1.966k'^2 .
+\end{align*}
+At $k'=0.47$ this gives $s\ge0.86D$. If $w_0\le0.5$ then
+$t\ge0.75D$. Otherwise take $k'=0.5$, obtaining $s\ge0.9D$ and
+$t>2s-D\ge0.8D$. In either case $6\delta<D$ and
+$t(2t-\delta)>D^2$. This last contradiction proves the proposition.
+\end{proof}

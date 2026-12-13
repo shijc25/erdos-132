@@ -1,0 +1,285 @@
+\section{The case of the larger third distance}\label{sec:large}
+The purpose of this section is to show that
+\begin{equation}\label{eq:high}
+                            D+t\ge2s
+\end{equation}
+leaves just one short path to examine. We prove the following
+proposition in Section~\ref{sec:three}.
+
+\begin{proposition}\label{prop:large}
+Conditions \eqref{eq:bad} and \eqref{eq:high} are incompatible.
+\end{proposition}
+
+Continue to use $A=D^2-s^2$ and $A'=s^2-t^2$.
+At a hub $a$, its diameter partners lie on a short arc.
+Call the first and last its \emph{extreme partners}, and the
+others its \emph{middle partners}. A middle partner is a leaf
+by the arc observation. Delete all middle partners and denote by
+$V_0$ the remaining set. The diameter graph on $V_0$ is the
+union of $j$ paths, since every hub has two remaining partners.
+In particular
+\begin{equation}\label{eq:spine}
+          |V_0|=h+2j,\qquad M_{V_0}(D)=h+j,\qquad |V\setminus V_0|=E .
+\end{equation}
+Call this system of paths the \emph{spine}. Single edges are allowed.
+Write $\nu$ for the minimum number of vertices covering all its edges.
+
+\subsection{A first count and an angular bound}
+A point $z\in B$ with $zb=zc=s$ at two diameter partners of $a$
+will be called a \emph{fixed corner} at $a$. These partners are
+extreme by the arc observation, and the corner is unique since
+the two circle intersections are more than $s$ apart. In particular
+it satisfies \eqref{eq:inset}, with $h_a=bc$, and
+\begin{equation}\label{eq:corner}
+              D-s<az,\qquad az^2+\sqrt3s\,az\le A .
+\end{equation}
+Let $h_f$ be the number of hubs admitting a fixed corner.
+
+For a fixed orientation count jumps according to the types of
+the two consecutive vertices in the step. Let $o,b_*,i_*$ count
+steps of types $VV,VR,RR$ respectively. There are also $b_*$
+of type $RV$, by pairing jumps and reversing the orientation.
+A step of type $VV$ is called open, since it contains no intervening
+vertex of $R$. If $a,p$ are its two vertices, a point of $Y$
+at distance $s$ from both, on the prescribed side of $ap$,
+is an open corner. Let $o_*$ count the open steps so occupied.
+
+\begin{lemma}\label{lem:scount}
+With the above notation,
+\begin{align}
+ o+b_*&=2j,\qquad i_*+b_*=2r-2m_R,                    \label{eq:opens}\\
+ M_V(s)&\le M_H(D)+o,\qquad M_{V,R}(s)\le2b_*,          \label{eq:vvvr}\\
+ M(s)&\le M_V(s)+M_{V,R}(s)+m_R+y+h_f+o_* .           \label{eq:cornercount}
+\end{align}
+In particular $u+E+1\le h+j+I$.
+\end{lemma}
+\begin{proof}
+An ordered base $ab$ followed by a jump is last at both ends.
+For $a,b\in V$ this property is unchanged on deleting $R$.
+Apply Lemma~\ref{lem:jumps} to $V$ and then to $C$. Reversing
+a jump corresponds to traversing the same gap backwards, so
+the two mixed counts agree. This proves \eqref{eq:opens}.
+An $s$-edge which is not a base has both diagonals in
+Lemma~\ref{lem:frame} as bases by its proof. If it has both
+ends in $V$, a frame thus uses a hub-to-hub diameter, in at most
+one direction by \eqref{eq:fan}. A jump for such a pair has type
+$VV$. A mixed pair cannot come from a frame since all vertices
+of that frame would belong to the same part. It uses one of the
+mixed steps. This proves \eqref{eq:vvvr}.
+
+A point $z\in Y$ has at most two $s$-neighbours in $V$.
+Here is the disk comparison used to locate them. If $za=zp=s$
+and $x\in V$ lies in the cap of this disk cut off by the chord
+$ap$ on the side away from $z$, every diameter partner of $x$
+must have distance $D$ to both $a,p$. This is the disk cap
+lemma \mcode{Top.cap_both}. Its proof compares the disk at $z$
+with the disk of radius $s$ through $x$ obtained by moving a
+diameter partner towards $x$ on the bisector of two partners.
+If one of $a,p$ were at distance at most $s$ from that partner,
+the two disk inequalities at $a,p$ would place $x$ strictly
+inside the new disk. Three $s$-neighbours would lie on an arc of angle less than $\pi/2$ since $D<\sqrt2s$,
+and the middle one would give three intersections of circles
+of radii $D$ and $s$.
+
+For two contacts $a,p$ either they are extreme partners of a hub
+or there is no intervening vertex of $V$ in this cap. In the
+latter case there is no vertex of $R$ there either, by applying
+the arc comparison to its mutual $s$-pair and using $z\in Y$.
+Thus $a,p$ are consecutive in $C$. A step without a jump has
+a common partner, so the step here is open. Each hub and each
+open step account for at most one corner by uniqueness on the
+indicated side of the chord. This gives $M_{Y,V}(s)-y\le h_f+o_*$.
+Combining the bounds and using \eqref{eq:forest} gives
+\begin{equation}\label{eq:shortage}
+ u+E+1+\mu_1+\mu_2+\tfrac12(i_*+o)
+                   \le I+h_f+o_*,
+\end{equation}
+where
+\[
+       \mu_1=M_H(D)+o-M_V(s),\qquad
+       \mu_2=2b_*-M_{V,R}(s).
+\]
+Use $o_*\le o\le2j$ and $h_f\le h$.
+\end{proof}
+
+Write $\theta_a$ for the opening of the diameter fan at $a$,
+putting $\theta_a=0$ at a leaf.
+\begin{lemma}\label{lem:span}
+The openings and the number of jumps satisfy
+\begin{align}
+ D\sum_{a\in H}\theta_a+2j\sqrt A&\le\pi D,             \label{eq:span}\\
+                  (2j+0.707M_H(D))\sqrt A&\le\pi D .   \label{eq:spread}
+\end{align}
+\end{lemma}
+\begin{proof}
+Traverse $V$ alone. At a jump with bases $ab,pq$ on the
+successive steps $a,p$ and $b,q$, let
+$\gamma=\pi-\ang pab-\ang apq$. It is the angle between the
+vectors $b-a,q-p$. The order gives $\gamma>0$, and
+\[
+ \tfrac12\nn{(b-a)+(q-p)}
+      \le\tfrac12(aq+pb)\le s .
+\]
+Hence $D\gamma\ge2\sqrt A$. On going around the boundary,
+the two extreme partner directions at each vertex turn through
+$\theta_a$. At a step with a common partner the turn between
+the two directions to this partner is part of the fan at that
+partner. These parts partition each such fan. At a jump the
+turn is $\gamma$. The sum of exterior angles of the polygon
+is therefore $2\sum\theta_a+\sum\gamma=2\pi$, the last sum
+over the $2j$ jumps. This proves \eqref{eq:span}.
+
+If $a,b$ are adjacent hubs, let $c,d$ be their other extreme
+partners. Since $cd\le s$, the identity
+\[
+        2(c-b)\cdot(d-a)=ac^2+bd^2-cd^2-ab^2
+\]
+gives $2bc\cdot ad\ge A$. Thus
+$D(\theta_a+\theta_b)\ge bc+ad\ge\sqrt{2A}$.
+Each opening is used at most twice, proving \eqref{eq:spread}.
+\end{proof}
+
+\subsection{Where a surplus can occur}
+Let $\tau,\lambda$ count the points of $U$ with respectively
+zero and one $t$-neighbours in $X$. Here degrees are taken in
+$X$, a change from the cycle argument. We describe the repeated
+use of a fan that is possible in the joint count at $s,t$.
+A direction $(u,a)$ is a hub $u$ with an extreme partner $a$.
+It is terminal if $a$ is a leaf. There are $2(j-I)$ terminal
+directions. Say that $z\in X$ uses $(u,a)$ if
+\begin{equation}\label{eq:use}
+ za=s,\quad zu\le s,\qquad
+       \max_{\substack{b\in X:\,ub=D\\ b\ne a}}zb=t .
+\end{equation}
+The maximum is over a nonempty set. Let $\mathcal K$ consist
+of the hubs $a$ with two distinct neighbouring hubs $u,v$
+such that each of $(u,a),(v,a)$ is used by a point of $Y$
+with at least two $s$-contacts. Let $\mathcal P$ be their
+neighbouring hubs, $K=|\mathcal K|$, $p=|\mathcal P|$.
+We will always specify the argument when using the same
+letters for these counts and their cycle analogues.
+
+At a terminal direction $(a,b)$ write $c$ for the other
+extreme partner of $a$. For $S\subseteq X$ let $\mathcal C(S)$
+consist of those terminal directions which are used and for which
+there exist a fixed corner $z$ at $a$ and $y'\in S$ with
+\begin{equation}\label{eq:way}
+       ay'=s,\qquad zy'=t,\qquad by'\le cy',
+\end{equation}
+where the pair $zy'$ is not already counted by \eqref{eq:use}.
+In other words there is no direction $(u,v)$ used by $z$
+with $uy'=D$. The two sets $\mathcal K$ and $\mathcal C(X)$
+measure the double counting at internal and terminal directions.
+
+\begin{lemma}\label{lem:highjoint}
+Suppose \eqref{eq:high} holds and either $j\ge3$ or $\nu\ge4$.
+Then, with a nonnegative integer $L_0$ specified in
+Appendix~\ref{app:estimates}, we have
+\begin{equation}\label{eq:highjoint}
+ \begin{split}
+   2(M(s)+M(t))+4\tau+2\lambda+2Z+2L_0\\
+                     {}\le 4n+2K+|\mathcal C(X)|+|\mathcal C(C)|.
+ \end{split}
+\end{equation}
+In particular a fixed corner $z$ at some $a$ and a point $y'\in X$
+exist with $ay'=s$, $zy'=t$. We have
+\begin{equation}\label{eq:clash}
+       D(D-s)<A',\qquad 3(D-s)<2(D-t),\qquad
+                            \delta^2+\sqrt3s\delta\le A .
+\end{equation}
+Every hub with a fixed corner has degree two.
+\end{lemma}
+\begin{proof}
+The count is proved in Lemma~\ref{lem:direction} of
+Appendix~\ref{app:estimates}. Since $M(s)+M(t)\ge2n+2$,
+it gives
+\begin{equation}\label{eq:highloss}
+                  2+2\tau+\lambda+Z+L_0\le K+|\mathcal C(X)|.
+\end{equation}
+A member of $\mathcal C(X)$ gives the stated points directly.
+Otherwise take $a_0\in\mathcal K$. For its neighbouring hubs
+$u,v$, a corner using $(v,a_0)$ is fixed at $u$, and its
+$t$-neighbour in the fan at $v$ is at distance $s$ from $u$.
+These local comparisons are included in
+Lemma~\ref{lem:direction}. The bisector comparison there gives
+$D\cdot az<A'$. Apply \eqref{eq:corner} and
+$A'=(s+t)(s-t)<2D(s-t)$ to obtain \eqref{eq:clash}.
+Any middle partner of a hub $a$ with fixed corner $z$ is
+strictly inside the disk of radius $s$ about $z$, hence at
+distance at most $t$ from $z$. But \eqref{eq:corner} gives
+$az<7(D-s)/6<D-t$, impossible.
+\end{proof}
+
+\subsection{The reduction to three hubs}
+The following estimates are the main uses of the shortest
+distance in this range. We give the auxiliary counting arguments
+in Appendices~\ref{app:estimates} and~\ref{app:components}.
+\begin{lemma}\label{lem:manypaths}
+If \eqref{eq:high} holds, then $j\le2$ and $\nu\le3$.
+\end{lemma}
+\begin{proof}
+Suppose $j\ge3$. By Lemmas~\ref{lem:widefield}
+and~\ref{lem:multicount} in Appendix~\ref{app:estimates},
+$\mathcal K\ne\varnothing$. The openings at a vertex of
+$\mathcal K$ and its two neighbouring hubs are
+$\alpha,\beta,\alpha$ in path order, with $\alpha\ne\beta$.
+As in the cycle argument, put
+\[
+             G=W\cup\{z\in U:\#N_t(z;X)\ge2\},
+       \qquad B_0=|G|-M_G(\delta),
+\]
+where $N_d(z;S)=\{x\in S:zx=d\}$. The following are the
+bounds established in Lemma~\ref{lem:multicount}. Write $N$
+for the number of exceptional three-vertex stars defined
+there, and $J_2$ for the number of hubs with two neighbours
+in $\mathcal K$. Then $B_0\ge0$, $K<p$, and
+\begin{gather}
+ K+B_0<L_0+N+3\lambda+\binom{\lambda}{2}+5\tau,       \label{eq:manyshort}\\
+ 2+2\tau+\lambda+L_0+N\le K+d_0,                      \label{eq:manylong}
+\end{gather}
+where $d_0=0$ or $1$ and $d_0=1$ implies $K\le1$.
+If $d_0=1$, all terms after 2 on the left of
+\eqref{eq:manylong} vanish, contradicting \eqref{eq:manyshort}.
+Thus $d_0=0$. The same comparison excludes $K=2,3$.
+We have $K\ge4$, and the refined estimates give
+\begin{equation}\label{eq:manyjoint}
+                 p\le9,\quad 2K\le p+J_2,\quad
+               2+2\tau+\lambda+L_0+N+J_2\le K .
+\end{equation}
+Write $v_0=2\tau+\lambda+L_0+N$. These inequalities give
+$v_0\le2$, since $K\ge4$, $v_0\le K-2$, and
+$K+v_0\le p-2\le7$. If $v_0\le1$ the right side of
+\eqref{eq:manyshort} is at most three, so $v_0=2$.
+Consequently $p\ge8$ and $B_0<4$.
+But each of the $p$ hubs in $\mathcal P$ has a distinct fixed
+corner in $G$ of shortest degree at most one in $G$.
+All other degrees in that graph are at most two.
+This gives $2B_0\ge p$, a contradiction.
+
+Now suppose $j\le2$ and $\nu\ge4$. The same argument applies
+to the unequal openings in the absence of a nonfixed centred
+contact. The equal-opening case and the case of such a contact
+are excluded in Lemma~\ref{lem:coverlarge}. Thus $\nu\le3$.
+\end{proof}
+
+A cover of the spine by at most three vertices has at most
+six incident edges counted with multiplicity, losing at least
+one for each isolated edge. From \eqref{eq:spine} and
+Lemma~\ref{lem:scount} we obtain
+\begin{equation}\label{eq:pocket}
+                 h+j+I\le6,\qquad u+E\le5 .
+\end{equation}
+
+\begin{lemma}\label{lem:threepath}
+Under \eqref{eq:high}, $j=1$ and $h=3$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:pocketscale} in Appendix~\ref{app:components},
+$t>0.58D$ and $A'\le\sqrt3t\delta+\delta^2$.
+Lemma~\ref{lem:disconnect} excludes $j=2$. As $j=1$,
+the two separated diameters of Proposition~\ref{prop:prelim}
+force a path of at least four edges. Indeed, the shortest path
+containing both has at least two edges between them. Thus
+$h\ge3$. By \eqref{eq:pocket} we have $h\le5$.
+Lemma~\ref{lem:fourfive} excludes four and five.
+\end{proof}

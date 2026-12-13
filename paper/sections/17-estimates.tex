@@ -1,0 +1,853 @@
+\section{The estimates for a forest with many disjoint edges}\label{app:estimates}
+
+We give the counts used in Section~\ref{sec:large}. In this appendix
+\eqref{eq:bad}, \eqref{eq:high} and the forest conclusion are in force.
+A path on $k$ vertices has a matching and a vertex cover of size
+$\floor{k/2}$. Consequently $\nu$ is also the largest number of disjoint
+edges of the spine. We will work under the assumption
+\begin{equation}\label{eq:room}
+                         j\ge3\quad\text{or}\quad\nu\ge4 .
+\end{equation}
+As in Appendix~\ref{app:odd}, the longer local geometric implications
+used below are part of the computer-assisted proof. The correspondence
+in Appendix~\ref{app:correspondence} includes their proofs as well as
+the summations. It is useful to distinguish the estimates that use the
+number of components from the ones that use only a matching.
+
+\subsection{The count at a direction}
+Here are three facts about the diameter graph used in this count.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Each open half-plane bounded by the line of a diameter contains
+at least two points of $V$.
+\item $3D^2\le4s^2$ and $D^2\le2t^2$.
+\item If $ab=D$ and $az=s$, then $bz\le t$.
+\end{enumerate}
+For (i), in the first case two other components give two disjoint
+crossing edges. In the second case at most two edges of a matching
+meet the given diameter at an endpoint. For (ii), each change between
+components in the angular sum of Lemma~\ref{lem:span} costs at least
+$2\arccos(s/D)$, since $D\cos(\gamma/2)\le s$. Thus $j\ge3$ gives
+$s\ge\sqrt3 D/2$ and $t\ge2s-D>D/\sqrt2$.
+For $\nu\ge4$ one even gets $s>0.875D$. Indeed, one can cover the
+spine with just one more vertex per path than a minimum
+cover of the hub edges. More
+explicitly, for $k\ge2$ vertices the difference of the two covering
+numbers is $\floor{k/2}-\floor{(k-2)/2}=1$. Thus there are at least
+$4-j$ independent edges between hubs if $j\le 3$. If $s\le0.875D$,
+the sum of the openings at the ends of such an edge is at least
+$0.7106$. This sharper form of the two-hub estimate follows from
+the chord comparison in \mcode{LargeSpine.scale}. A gap contributes
+at least $1.01$ in the half-turn sum since $\cos(0.505)>0.875$.
+Already $0.7106(4-j)+1.01j>\pi$ for $1\le j\le3$.
+For (iii), a point $z\in B$ cannot have both endpoints of a
+diameter at distance $s$. When $z\in V$ and $bz\ge s$, the
+three disks for $a,b,z$ constrain every diameter disjoint from
+$ab$ on the two sides of $ab$. In the first case the resulting
+bound is at most two components. In the second case one obtains
+$|V_0|\le7$, whereas a matching of size four needs eight vertices. The two
+incidence arguments proving (iii) are \mcode{HighThird.rays}
+and \mcode{Third.spine_mixed}.
+
+\begin{lemma}\label{lem:direction}
+Under \eqref{eq:room}, the estimate \eqref{eq:highjoint} holds.
+Furthermore, for $a\in\mathcal K$ with neighbouring hubs $u,v$,
+the corner using $(v,a)$ is fixed at $u$ and conversely. A fixed
+corner $z$ at $a$ and a point $y'$ with $ay'=s$, $zy'=t$ satisfy
+$D\cdot az<A'$.
+\end{lemma}
+\begin{proof}
+We count twice the number of pairs. For $z\in T$ let $d_z$ be
+as in Lemma~\ref{lem:inner} and put $n_z=\min(2,d_z)$. Define
+\[
+ D_z=2\bigl(|N_s(z;C)|+|N_t(z;C)|\bigr)
+        +\begin{cases}
+             n_z &z\in Y,\\
+             2\ind_{\{d_z>0\}}&z\in U.
+          \end{cases}
+\]
+Add $e_z=4$ or $2$ for the points counted in $\tau$ or $\lambda$,
+respectively, and zero otherwise.
+
+Fix an orientation. For this calculation write a jump as the
+steps $a,b$ and $p,q$ with bases $ap,bq$. In the table the rays
+$za,zb$ occur in this order about $z$ in the chosen orientation
+with angle less than $\pi$. For the reversed row reverse the
+orientation too. Each row contributes the indicated number to $B_z$,
+initially zero.
+\[
+\begin{array}{@{}llc@{}}
+\toprule
+\text{position}&\text{condition}&\text{weight}\\
+\midrule
+z\in U&za=zb=t,\ d_z>0&2\\
+z\in Y&za=zb=s,\ d_z>0&n_z\\
+z\in Y&za=s,\ zb=t,\ \text{condition below}&\max(1,n_z)\\
+z\in Y&\text{preceding row reversed}&\max(1,n_z)\\
+\bottomrule
+\end{array}
+\]
+The condition on the mixed row is $d_z>0$ or the existence of
+$x\in X$ with $zx=t$, $px\le s$ and ray $za$ strictly between
+$zx,zb$ in a sector of angle at most $\pi/2$.
+For a given step the sum of the weights is at most
+\begin{equation}\label{eq:band}
+  \ind_{\{a\in V\}}+\ind_{\{b\in V\}}+
+                       \ind_{\{pb<t\}}+\ind_{\{qa<t\}} .
+\end{equation}
+We recall the local comparisons underlying this inequality.
+Two circles with prescribed radii and centres $a,b$ give at most
+one point on the indicated side of the chord. The first row
+excludes all the others by the disk comparison at the additional
+$t$-neighbour. For the third row $a\in V$ and $pb\ge t$ forces
+$d_z\le1$. If the second and third rows both occur, then $pb=s$,
+both weights are one, and $12A'>7A$. The reversed mixed row
+cannot occur with them. The two opposite mixed contacts with
+the intervening double contact would give $12A'\le7A$ by
+projection onto the two bases. These are the local tests in
+\mcode{ThirdMark}, \mcode{BandMark} and \mcode{Top.band_budget}.
+Summing \eqref{eq:band} over the jumps gives
+\[
+                           \sum_{z\in T} B_z\le4j+2P_0 .
+\]
+Each of the two cross pairs occurs twice in the last two terms as
+the two steps of the jump interchange roles. Put
+$R_z=\max(0,D_z+e_z-4-B_z)$. By \eqref{eq:outer}, with $A_2=0$,
+and Lemma~\ref{lem:inner},
+\begin{align}
+ 2(M(s)+M(t))+4\tau+2\lambda+2Z
+  &\le4|T|+8j+4r+2B_D+\sum_{z\in T}R_z. \label{eq:reserve}
+\end{align}
+
+We next specify how to count the rightmost two terms of
+\eqref{eq:reserve}. For each $z\in Y$ add the following quantities
+over all directions $(u,a)$ used by $z$ to form $P_z$.
+\begin{itemize}[leftmargin=*]
+\item Add two if the direction is terminal or if $z$ has two
+$s$-neighbours. Add one in the remaining case.
+\item Add two more if two partners of $u$ are at distance $t$ from $z$.
+\end{itemize}
+Let $\mathcal O$ be the set of used terminal directions. For $S\subseteq X$
+let $\mathcal W(S)$ be given by the fixed corner and witness conditions
+in \eqref{eq:way}, including the exclusion following that equation, but
+omitting the requirement that the direction be used. Thus
+$\mathcal O\cap\mathcal W(S)=\mathcal C(S)$. There are three corrections
+for middle partners.
+\begin{enumerate}[label=$m_{\arabic*}$,leftmargin=*]
+\item Count pairs $(u,x)$ where $x$ is a middle partner of $u$ at
+distance $t$ from the fixed corner at $u$.
+\item Count directions $(u,a)$ used by a point of $Y$ with two
+$t$-contacts among the partners of $u$.
+\item Count directions $(u,b)$ for which $u$ has a middle partner
+$a$ and another partner $x\ne b$, and $b$ a partner $y'\ne u$,
+with $ay'=s$ and $xy'=t$.
+\end{enumerate}
+The inequalities for a fan and for a fixed corner, respectively, are
+\begin{align}
+ m_1+m_2+m_3&\le2E,                                      \label{eq:middle}\\
+ \sum_{z\in T} R_z
+   &\le\sum_{z\in Y}P_z+2m_1+|\mathcal W(X)|+|\mathcal W(C)|,
+                                                            \label{eq:carry}\\
+ 2B_D+\sum_{z\in Y}P_z
+   &\le 2(2M_H(D)+K+|\mathcal O|+m_2+m_3).               \label{eq:seat}
+\end{align}
+Here $L_0=2E-m_1-m_2-m_3$. We describe the verification of these
+three local estimates. In \eqref{eq:middle} one sums at each $u$.
+There are at most two possible directions for each of the last
+two corrections. A fixed corner puts every middle partner inside
+its $s$-circle. The $t$-circle can meet the arc of middle partners
+in at most two points. Where these bounds are insufficient,
+one orders the two extreme partners and the middle contacts on
+the arc. The restrictions for one and two middle partners, including
+the incompatibilities between the last two corrections, are proved
+in \mcode{HighRay.fan_cost}.
+
+For \eqref{eq:carry} a point in $U$ has $R_z=0$. In fact the two
+$t$-contacts in $C$ needed to make its contribution positive would
+give the first row of the table. For $z\in Y$, follow the extremal
+rays of lengths $s,t$ into $C$. Consecutive rays with no common
+partner give a row of the table. A common partner $u$ with just one
+$s$-contact in its fan gives \eqref{eq:use}. Its furthest remaining
+contacts are the ones at distance $t$. If both extreme partners
+are at distance $s$, the remaining contacts in that fan cost at
+most $2m_1$ in all. At such a fixed corner the $t$-contacts still
+unaccounted for are assigned to the nearer extreme partner, as in
+\eqref{eq:way}. They require one count in $\mathcal W(X)$ and a
+second precisely for a contact in $C$. Uniqueness of the assignment
+on each side is the circle comparison in \mcode{Way.equal}.
+The detailed alternatives, including a single interior contact,
+give \mcode{carry_total}.
+
+For \eqref{eq:seat}, at a specified direction the contact satisfying
+\eqref{eq:use} is unique. Indeed the first contact with the remaining
+arcs of radius $t$, in order on the circle of radius $s$ at $a$,
+determines its angle at $a$ and its side. This is the comparison
+in \mcode{FanSeat.precedes} applied twice. A terminal direction
+therefore pays two at most, apart from $m_2$. If used by an outer
+point it cannot also be used by $z\in Y$. At a hub $a$ the sum
+of the first contributions for internal directions ending at $a$
+is bounded by its number of neighbouring hubs plus
+$2\ind_{\{a\in\mathcal K\}}$. The remaining diameter frames cost
+at most one per hub-to-hub edge, one per terminal direction used
+by an outer point, and one for each of the configurations in $m_3$,
+before doubling. These two bounds are the internal-direction
+and frame counts in \mcode{HighField.seat_and_arm}.
+
+Now $|\mathcal O|+|\mathcal W(S)|\le2(j-I)+|\mathcal C(S)|$.
+Insert \eqref{eq:carry} and \eqref{eq:seat} in \eqref{eq:reserve},
+use this last bound for both $S=X,C$, and apply
+$M_H(D)+E=v-3j+I$. This gives \eqref{eq:highjoint}.
+
+Finally at $a\in\mathcal K$ the two contacts using $(u,a),(v,a)$
+must both have their second $s$-neighbour in the opposite fan.
+This follows by ordering the two contacts on the circle at $a$,
+as in \mcode{HighField.full_claim}. For the corner fixed at $u$, the
+$t$-contact in the fan at $v$ has distance $s$ from $u$, by
+the forward comparison of the two adjacent fans in
+\mcode{HighField.chosen}.
+For the last assertion take $a$ as origin and write $r'=az$,
+where $z$ is fixed for partners $b,c$ of $a$. By (iii),
+$by',cy'\le t$. The bisector points along $z$, and
+\[
+ D^2+A'\le (b+c)\cdot y'
+   <2D\,\frac{z\cdot y'}{r'}
+   = D\,\frac{(r')^2+A'}{r'} .
+\]
+Here $z\cdot y'>0$ and $\nn{b+c}<2D$. Cancelling $D-r'>0$
+gives $Dr'<A'$.
+\end{proof}
+
+\subsection{The projection at a shortest edge}
+Write $U_i=\{x\in U:|N_t(x;X)|=i\}$ and $U_{\ge2}=U\setminus(U_0\cup U_1)$.
+For $S\subseteq U$ let $J(S)=M_{S,W}(\delta)$. Write $w=|W|$,
+$W_1=\{x\in W:|N_s(x;X)|=1\}$, let $h_1$ count the different
+$s$-neighbours of $W_1$, and let $h_\delta$ count the hubs with a
+$\delta$-neighbour in $B$.
+
+\begin{lemma}\label{lem:widefield}
+Under \eqref{eq:room} we have
+\begin{equation}\label{eq:weak}
+ t>0.75D,\qquad A'\le\sqrt3t\delta+\delta^2,\qquad
+ \max_{z\in B}\diam N_s(z;X)<t .
+\end{equation}
+Here the diameter of a set of at most one point is zero.
+\end{lemma}
+\begin{proof}
+We first explain the last assertion. If $zx=zy=s$, $xy\ge t$,
+then each diameter must have an endpoint at distance $D$ from one
+of $z,x,y$. In fact, otherwise both endpoints are in all three
+closed $s$-disks. The three-disk comparison (\mcode{three_disks})
+places $x,y$ on the same side of the diameter opposite $z$ and
+gives $D+xy<2s$ by \eqref{eq:monge}, a contradiction. Since
+$z\in B$, three components immediately contradict this covering
+condition. In the matching case at most four vertices in the spine
+are diameter partners of $x$ or $y$. Equality is the only remaining
+possibility. The proof of \mcode{HighField.sparse_room} chooses
+a spine vertex outside $x,y$ and their spine partners. Comparing
+the order of the two extreme partners at $x$ and $y$ forces an
+additional $s$-contact, and then two common diameter partners.
+This violates acyclicity.
+
+The first assertion follows from $t\ge2s-D$ when $\nu\ge4$.
+For $j\ge3$, the jump angle bound used above gives
+$s\ge\sqrt3 D/2$. If $t\le0.75D$, then $s\le0.875D<D\cos(0.504)$. Three
+components therefore leave less than $0.119$ radians in
+\eqref{eq:span} for the openings. There is at least one fixed
+corner by Lemma~\ref{lem:highjoint}, so $\delta\le0.119D$ by
+the chord at this hub. Now $A'\ge(3/4-0.75^2)D^2$ contradicts
+the middle assertion once we prove it.
+
+Suppose that
+\begin{equation}\label{eq:strong}
+                            A'>\sqrt3t\delta+\delta^2 .
+\end{equation}
+Take $(b_0,b_1)=(0,3)$ when $j\ge3$ and $(4,5)$ otherwise.
+The estimates for the shortest edges are
+\begin{align}
+ M_U(\delta)+J(U_0)&\le u+2\tau+b_0,                     \label{eq:rawu}\\
+ M_W(\delta)+h_1&\le |W_1|,                              \label{eq:raww}\\
+ J(U_1)&\le\lambda,\qquad
+ J(U_{\ge2})+h_\delta+|W_1|\le w,                        \label{eq:inherit}\\
+ |B|+2\tau+\lambda+b_1&\le M_B(\delta)+h_\delta+h_1.      \label{eq:restneed}
+\end{align}
+Their sum gives $b_1\le b_0$, the desired contradiction. We detail
+the ingredients of the estimates because the difference of one in
+the second case is useful.
+
+For \eqref{eq:rawu} orient a shortest edge $xy$ of $U$ towards
+increasing projection on a vector $g$, breaking ties by the
+projection on a perpendicular. Give $x$ weight $c_x=2$ if it has
+a $t$-neighbour, and $c_x=|N_\delta(x;W)|$ otherwise. For a set
+$S\subseteq U$, put $r_0=\min(t,s-\delta)$. If
+\[
+                       D+\diam S<1.732r_0 ,
+\]
+all unit vectors $(x-p)/xp$, $x\in S$, $p\in X$, $xp\ge r_0$,
+can be made to have scalar product greater than $1/2$ with one
+unit vector $g$. Indeed any two make an angle less than $2\pi/3$
+by the triangle inequality and the cosine rule. Such a finite
+set of directions fits in an open arc of length $2\pi/3$, by
+ordering the directions relative to any one of them.
+When $xp=t$ every $y\in S$ has $yp\le t$. This puts all possible
+outgoing $\delta$-edges at $x$ in a sector of angle less than
+$\pi/3$, so at most one is possible. If $xw'=\delta$ and $w'p=s$
+with $w'\in W$, then $xp\ge s-\delta$ and
+\[
+           2(p-x)\cdot(x-w')=s^2-xp^2-\delta^2>\sqrt3t\delta .
+\]
+Thus the direction of $w'-x$ lies within $\pi/6$ of $(x-p)/xp$.
+The corresponding restrictions for one and for two such $w'$
+give outdegree at most $3-c_x$ (\mcode{contact_degree}).
+Summation gives $M_S(\delta)+\sum_{x\in S}c_x\le3|S|$.
+
+To apply this argument, take a minimal violating subset. The
+shortest-edge graph there is connected and has minimum degree
+at least two, by $c_x\le2$ and deletion of a vertex of degree
+at most one. From any root the first step reaches two vertices,
+so the diameter is at most $(|S|-2)\delta$. In the three-component
+case the angular estimate for the fixed corners needed in
+\eqref{eq:shortage} gives the displayed width bound even with
+this value of the diameter. This is the argument in
+\mcode{StrongField.red_unused}. For a matching of size four,
+the estimate for at most nine points allows four additional
+units in the sum of outdegrees and weights. For a larger set the
+same opening estimate either gives this width bound directly or
+supplies a fixed corner with $\delta\le1.02(D-s)$, sufficient
+for the bound. The small-set degree count and the width calculation
+are included in \mcode{contact_credit} and \mcode{red_four}.
+Since $\sum_{x\in U}c_x=2(u-\tau)+J(U_0)$, these are precisely
+\eqref{eq:rawu}.
+
+For the other estimates one needs, given $a,b\in X$, a diameter
+avoiding $b$ and all diameter partners of $a$. A third component
+suffices. In the matching case the forbidden vertices in the spine
+number at most three. The shortest-edge comparison in the presence
+of such a diameter shows that two $\delta$-neighbours in $W$
+belong to $W_1$ and have the same $s$-neighbour. On each of these
+$s$-circles only consecutive points on the short arc can be joined
+by shortest edges. This gives \eqref{eq:raww}.
+
+Here are the two steps in the lower bound \eqref{eq:restneed}.
+If $L$ is the leaf set, put
+\[
+ f(S)=\sum_{a\in H}\max(0,|N_D(a;S)|-1)\quad(S\subseteq L),
+ \qquad m_V=2v-\sum_{a\in V}|N_s(a;C)|.
+\]
+The endpoints $L'$ of shortest edges within $V$ are leaves in a
+common fan for each such edge. Thus $M_V(\delta)\le f(L')$.
+In the three-component case the missing $s$-contacts give
+\[
+     2f(L)\le m_V,\qquad
+     3+m_V\le h_\delta+M_V(\delta)+f(L).
+\]
+Every hub counted in $h_\delta$ has a fixed corner at distance
+$\delta$. The vertices of $L'$ have no $s$-contact in $C$.
+If each of those hubs with an $s$-contact in $C$ supported a leaf
+of $L'$, we would have $2(h_\delta+M_V(\delta))\le m_V$,
+contradicting the two inequalities. Therefore some such hub has
+extreme chord longer than $\delta$. Since
+$\sqrt{D^2-x^2/4}-\sqrt{s^2-x^2/4}$ increases with $x$,
+every fixed corner has chord longer than $\delta$.
+Projection at the selected hub and its $s$-contact gives
+\begin{equation}\label{eq:leggap}
+                              2\delta^2<A-A'.
+\end{equation}
+The corresponding estimates allowing the avoiding diameter
+to have one endpoint at distance $D$ from the second centre are
+\mcode{StrongField.shortage_room} and \mcode{StrongField.leg_gap_room}.
+
+Next sum the contributions at each hub from leaves, directions
+counted in $\mathcal K$, and terminal directions counted in
+$\mathcal C(X)$. The local bound, summed over the hubs in the
+three-component case, is
+\[
+                f(L)+f(L')+K+|\mathcal C(X)|\le v+L_0 .
+\]
+The bound for the matching case retains two further units by
+counting the hubs incident to a hub-to-hub edge. Count now the
+shortest edges from $V$ to $B$. There is at most one per hub,
+at most one per distinct support of $W_1$, and the excess at
+leaves is bounded by $f(L)$. Combining with \eqref{eq:highloss}
+and $M(\delta)\ge n+1$ gives \eqref{eq:restneed}. The counts,
+including the hub with only one middle partner, are in
+\mcode{rest_need} and \mcode{rest_need_room}.
+
+For \eqref{eq:inherit}, projecting along $xw'$ and using the
+avoiding diameter gives
+\[
+ x\in U,\quad w'\in W,\quad xw'=\delta,\quad xp=t
+                           \quad\Longrightarrow\quad w'p=s .
+\]
+In particular the $\delta$-neighbour in $W$ of a point with
+a $t$-contact is unique if it exists. For $x\in U_{\ge2}$ the
+point $w'$ has two $s$-contacts. It cannot be one of the
+$h_\delta$ fixed corners. Otherwise the two circle intersections
+for those contacts contradict \eqref{eq:leggap}. Distinct
+$x\in U_{\ge2}$ use distinct $w'$, as proved in the counts
+\mcode{StrongField.count_rich} and \mcode{StrongField.count_rich_room}.
+This proves \eqref{eq:inherit} and hence the lemma.
+\end{proof}
+
+A consequence of \eqref{eq:weak} used several times below is that two
+distinct $p,q\in X$ cannot simultaneously be $s$-neighbours of one
+point $x\in B$ and $t$-neighbours of another $y'\in B$. Put $d=xy'$.
+Resolving on the perpendicular bisector would give
+\[
+             A'/d+d=\sqrt{4s^2-pq^2}>\sqrt{4s^2-t^2}.
+\]
+But $d\in[\delta,s]$. At $d=\delta$ the opposite inequality follows
+by squaring $|A'-\delta^2|\le\sqrt3t\delta$, which follows
+from \eqref{eq:weak} and $\delta<t$. At $d=s$ it follows from $t<s$.
+Convexity in $d$ gives the contradiction.
+
+\subsection{Repeated internal directions}
+We use the following terminology only in this appendix. A
+\emph{centred contact} is a mixed row in the table of
+Lemma~\ref{lem:direction} in which
+\[
+ ap=D,\quad px=pb=s,\quad zx=t,\qquad
+      za\ \text{lies strictly between }zx,zb,\quad \ang xzb\le\pi/2 .
+\]
+Here the letters in the last condition denote rays. Either orientation
+is allowed. Call the contact nonfixed if $z$ is not a fixed corner.
+A pair of steps $a,b$ and $p,q$ will count once towards $d_0$ if
+both cross pairs have length $s$, each step has a double $s$-corner
+in $Y$ with the two corners at distance $t$, and both bases $ap,bq$
+give directions in $\mathcal C(X)$ in one of their orientations.
+We use this definition after excluding the exceptional case
+\eqref{eq:exceptionalmark} below.
+
+Call a three-vertex component $b,a,c$ \emph{exceptional} if the hub
+$a$ has a fixed corner $z$ with $az=bc=\delta$, and each of $b,c$
+has a $\delta$-neighbour in $B$. Write $N$ for the number of these
+components. Write $h_*$ for the number of hubs with no middle
+partner, at least one hub neighbour and no $\delta$-neighbour in $B$.
+
+\begin{lemma}\label{lem:multicount}
+Suppose $j\ge3$, or $\nu\ge4$ with no nonfixed centred contact.
+Then $K\ge1$, $K<p$, and the openings on $\mathcal P,\mathcal K$
+have constant values $\alpha,\beta$, respectively. If $j\ge3$ these
+values are distinct. One has $d_0\le1$, and $d_0=1$ implies $K\le1$.
+Moreover,
+\begin{align}
+ |B|+h_*&<M_B(\delta)+L_0+N,                       \label{eq:starneed}\\
+ M_B(\delta)+B_0&\le |B|+3\lambda+\binom{\lambda}{2}+5\tau,
+        \quad B_0\ge0 .                            \label{eq:lessshort}
+\end{align}
+For unequal openings, \eqref{eq:manyshort}, \eqref{eq:manylong}
+and the refinements \eqref{eq:manyjoint} for $K\ge4$ follow.
+In the latter case with $p\ge8$ the fixed corner at each of the
+$p$ hubs has shortest degree at most one in $G$.
+\end{lemma}
+\begin{proof}
+We give the proof in four steps.
+
+\smallskip\noindent
+\emph{1. The contribution of a pair of jumps.}
+In the table for $B_z$ drop the mixed rows at fixed corners.
+For these corners count the contacts in \eqref{eq:way} separately,
+with weight one or two according as the witness is in $T$ or $C$.
+Keep the nonnegative differences in the pointwise estimates for
+$D_z+e_z$ and the estimates for internal directions at a hub,
+and denote their sums by $L_Y,L_H$. More precisely, if $B'_z$
+is the reduced table total, put
+\[
+ L_Y=\sum_{z\in T}
+       (4+B'_z+P_z+q_z-D_z-e_z).
+\]
+Here $P_z=0$ on $U$ and $q_z=0$ off the fixed corners in $Y$.
+At those corners $q_z$ counts the $t$-contacts not covered
+by a direction, with the weights just specified. Fixed fans
+have no middle partners. In $L_H$ the summand at $a\in H$ is
+$|N_D(a;H)|+2\ind_{\{a\in\mathcal K\}}$ less the total first
+contribution from internal directions ending at $a$.
+
+To see where the terminal directions can contribute, let $w_{ab}$
+denote the sum of the reduced table for a step $a,b$, and let
+$e_{ap}$ count the appearances of $ap,pa$ in $\mathcal C(X)$
+and $\mathcal C(C)$ together. For the paired steps the estimate is
+\begin{align*}
+ w_{ab}+w_{pq}+e_{ap}+e_{bq}
+ &\le |\{a,b,p,q\}\cap V|+
+   2\ind_{\{pb<t\}}+2\ind_{\{qa<t\}}\\
+ &\hspace{16mm}{}+2\ind_{\{\text{pair counted in }d_0\}} .
+\end{align*}
+We specify the qualifications on this estimate. If an end
+contributes, at least one cross pair has length $s$. This follows
+by comparing the signs of the two determinants at its fixed
+corner. When exactly one has length $s$ and both steps have
+double corners, the other has length strictly less than $t$.
+The strict inequality is the two-height calculation in
+\mcode{WeakField.skew_short}. When both cross pairs have length
+$s$, the only excess of two requires the paired corners at distance
+$t$ and positive contributions from both bases. This is
+\mcode{WeakField.double_paid}.
+
+In making these comparisons a mixed row at a nonfixed point can
+also require an extra term, but only at a centred contact.
+For $j\ge3$ the three-disk comparison then forces
+\begin{equation}\label{eq:exceptionalmark}
+                     j=3,\quad I>0,\quad K=0,\quad 12A'>7A .
+\end{equation}
+This is proved by counting the diameter edges covered by the
+neighbours of the contact points in \mcode{CenterMark.loss}.
+In this exception omit the term for $d_0$ and allow the extra
+terms at isolated edges. Their sum in the doubled inequality
+is at most four (\mcode{Top.red_max}). The doubled left side
+of \eqref{eq:improved} below is already at least eight, while
+$K=0$. Hence the exception is impossible. This also explains why
+the hypothesis concerning centred contacts is only needed when
+$j\le2$.
+
+Sum over the pairs, using \eqref{eq:reserve}--\eqref{eq:seat}
+as before. The terminal contributions have now been included in
+the step estimate. Since $M(s)+M(t)\ge2n+2$, this gives
+\begin{equation}\label{eq:improved}
+       4+4\tau+2\lambda+2Z+2L_0+L_Y+L_H\le2K+2d_0 .
+\end{equation}
+
+\smallskip\noindent
+\emph{2. The chord of a fixed corner.}
+At a member of $\mathcal K$ write the five successive path vertices
+as $b,u,a,v,c$. The two corners at $u,v$ are equidistant from $a$,
+and the distances to $b,c$ are $(s,t)$ and $(t,s)$. Reflection
+in the perpendicular bisector of $bc$ interchanges the two
+corners and fixes $a$, so $ab=ac$. The second intersection of
+the two circles for a corner is excluded by the side condition
+of the fan. Therefore \eqref{eq:deficit} and \eqref{eq:profile2}
+hold with $x=ab$ in place of the chord denoted by $h$ there.
+Explicitly, writing $P=\sqrt{D^2-x^2/4}$ and $Q=\sqrt{s^2-x^2/4}$,
+\begin{equation}\label{eq:arcforest}
+ D^2(A-A')=(P-Q)\left(P(A+x^2)+x\sqrt{D^2x^2-(A+x^2)^2/4}\right).
+\end{equation}
+The same calculation applies at the terminal contributions to
+$d_0$ (\mcode{FixedCorner.forest_profile}). As in the proof of
+\eqref{eq:profile2} the positive chord is unique. For the internal
+directions this determines both angles by
+\[
+ x=2D\sin(\alpha/2),\qquad
+             A+x^2=2Dx\sin(\alpha/2+\beta).
+\]
+The angle in the last sine is less than $\pi/2$ by the
+fan openings. At each $a\in\mathcal K$ the two neighbours
+in $\mathcal P$ are consecutive in the cyclic order on $V$.
+No two $a$ give the same step. These steps do not exhaust
+a circuit since the corresponding diameter edges are in a forest.
+Thus $K<p$ whenever $K>0$.
+
+We record the bounds for the terminal case used here. Let $m$
+count the hubs whose extreme chord satisfies \eqref{eq:arcforest}
+with the prescribed fixed corner. If $d_0>0$, counting steps
+between these hubs gives $K+d_0<m$. Both the internal paths and
+the pairs of steps counted by $d_0$ use adjacencies, the latter
+without a common diameter partner. If $j\ge3$, the opening
+estimate for these hubs and the gaps gives
+\[
+             2m+\min(4,2d_0)<10 .
+\]
+For $\nu\ge4$ the sharper comparison used when $j\le2$ can be
+written, with $\Theta=\sum_{a\in H}\theta_a$, as
+\begin{align*}
+ k(0.645D^2-0.55A)+m' A/2&\le D^2\Theta,\\
+ 2D^2\Theta+i(0.645D^2+A)+i'A&\le2\pi D^2 .
+\end{align*}
+Here $k\le m$, $m'=0$ or $k+m'$ is at most the number of hubs
+incident to a hub-to-hub edge, $i\le2d_0$, $i+i'\le2j$.
+The first inequality uses the squared chord estimate
+$x^2\ge5D^2/12-0.635A$ and the second the gap between the
+two bases. The calculations are in \mcode{sharp_sum} and
+\mcode{sharp_span}. In particular $d_0\ge2$ would allow $k=3$,
+$i=4$, giving $6.45D^2+0.7A\le2\pi D^2$. If $d_0=1$ and
+$K\ge2$, take $k=4$, $i=2$ and $i'=2$ when $j=2$.
+When $j=1$ the spine has at least eight vertices, so at least
+six hubs are incident to hub edges. Take $m'=2$ and $i'=0$.
+In either case $6.45D^2-0.4A\le2\pi D^2$, impossible since
+$s>0.875D$. These bounds give $d_0\le1$ and $K\le1$ when
+$d_0=1$. By \eqref{eq:improved}, $K\ge1$.
+
+For use below, \eqref{eq:weak} and \eqref{eq:arcforest} give
+\begin{equation}\label{eq:profilegap}
+                 P(D^2+s^2-2x^2)\le D^2\sqrt{4Ds-D^2}.
+\end{equation}
+The elimination of $P-Q$ uses $\delta\le P-Q$ and is given in
+\mcode{WeakField.profile_gap}. Here is a rational test for
+the consequences of this bound. Suppose $s\ge c'D$ and $x\le b'D$.
+For $m_0^2+(b')^2/4\le1$ we have $P\ge m_0D$. Put $r'=s/D$.
+Then
+\[
+ m_0(1+(r')^2-2(b')^2)\le\sqrt{4r'-1}
+                        \le(4r'-1+k_0^2)/(2k_0).
+\]
+If $k_0m_0c'\ge1$, the difference between the outside expressions
+increases on $r'\ge c'$. The inequality already fails at $c'$ for
+the two rows of the table below.
+\[
+\begin{array}{@{}rrrr@{}}
+\toprule
+ c'&b'&m_0&k_0\\\midrule
+ 0.866&0.28&0.99&1.57\\
+ 0.95&0.32&0.987&1.674\\
+\bottomrule
+\end{array}
+\]
+In particular $\alpha\ge x/D>0.28$. If $\alpha=\beta$,
+\eqref{eq:deficit} gives $s=D(2\cos\alpha-1)$, hence
+$s<0.922D$. For $j\ge3$ the three openings together with
+$2j\sqrt A/D$ would exceed $3(0.28)+6(0.386)>\pi$.
+
+\smallskip\noindent
+\emph{3. The shortest edges.}
+Recall $G=W\cup U_{\ge2}$. Within $G$ the shortest degree
+is at most two. The comparison at a vertex of $W$ uses its
+$s$-contact. At $x\in U_{\ge2}$ take two $t$-neighbours $p,q$.
+Separate the $\delta$-neighbours of $x$ in $G$ according to
+whether they are nearer $p$ or $q$, including ties in both classes.
+At most one belongs to each class by the preceding two-circle
+exclusion and the projection at the nearer point
+(\mcode{WeakWide.nearest_one}). At $x\in U_1$ there are at most
+four neighbours in $G$, two in the disk about its unique contact
+and two on the circle of radius $s$ about that contact.
+The shortest degree of every point is at most six. Counting edges
+first in $G$, next at $U_1$ and last at $U_0$ therefore gives
+\[
+ M_B(\delta)\le M_G(\delta)+4\lambda+\binom{\lambda}{2}+6\tau.
+\]
+This proves \eqref{eq:lessshort}.
+
+For \eqref{eq:starneed} the corresponding upper bound on edges
+having an endpoint in $V$ is
+\[
+          M_V(\delta)+M_{V,B}(\delta)+h_*\le v+L_0+N .
+\]
+One counts separately in each fan, assigning each leaf its
+contacts in $B$ and its shortest edge to the next leaf on the arc.
+A hub incident to another hub and having no middle partner
+leaves one unused unit unless it has a shortest edge to $B$.
+If there are middle partners, use the unused portion of
+\eqref{eq:middle}. In the case of one middle partner and two
+directions with two $t$-targets, neither extreme partner can
+have a shortest neighbour in the fan (\mcode{echo_leaf}).
+With no hub neighbour and no middle partner the only extra
+unit requires exactly the exceptional three-vertex component
+above. These are the cases of \mcode{HighSmall.star_need}.
+Since $M(\delta)>n$, the assertion follows.
+
+Moreover $L_Y\ge2N$. On an exceptional component choose shortest
+neighbours in $B$ at the two leaves. If both have additional long
+contacts, subtraction of their projections onto the line of the
+leaves gives a separation greater than $D$. The determinant
+calculation is \mcode{TinyStar.one_side}. The point with no such
+contact saves two in its pointwise estimate. The assignment is
+injective by uniqueness of the corresponding leaf. This gives
+\eqref{eq:manylong} from \eqref{eq:improved}. When
+$\alpha\ne\beta$ the sets $\mathcal K,\mathcal P$ are disjoint.
+All hubs with a shortest neighbour in $B$ have the same opening,
+by the strict monotonicity of $P-Q$. Hence at least one of the
+sets contributes all its members to $h_*$. The fixed fans
+and the central fans here have no middle partner. Since $p>K$,
+we obtain $h_*\ge K$. This proves \eqref{eq:manyshort}.
+
+\smallskip\noindent
+\emph{4. Hubs used twice.}
+Suppose $\alpha\ne\beta$ and $K\ge4$. If $p\ge10$, the bounds
+$\alpha>0.28$ and $p\alpha+2j\sqrt A/D\le\pi$ imply $s>0.95D$.
+The second row of the table then gives $10\alpha>3.2$, impossible.
+Write $J_2$ for the number of hubs with two neighbours in
+$\mathcal K$. Each of the $K$ hubs has two neighbours, so
+$2K\le p+J_2$. The joint estimate
+\mcode{ForestPattern.both_savings} sharpens this to
+\[
+                      L_Y+L_H\ge2N+2J_2 .
+\]
+At a shared hub the reverse double contact is excluded by
+uniqueness of the chord. A single contact cannot use both
+adjacent directions, since the angle and chord inequalities
+$5\alpha+4\beta\le\pi$ and \eqref{eq:arcforest} give
+$50A'>27A$. Such a contact cannot also have an interior
+$t$-edge, by the three-disk comparison (\mcode{ClaimPair.no_nodes}).
+Thus the two units at a shared hub occur either in its own
+inequality or in the pointwise inequalities at single contacts.
+The latter points are distinct from the ones counted for
+exceptional components. Combining the strengthened estimate
+with \eqref{eq:improved} gives \eqref{eq:manyjoint}.
+
+Finally, suppose $p\ge8$. Then $x\le D\alpha\le0.393D$.
+If $s\le0.96D$, then $\sqrt A\ge0.28D$ and
+$2D\beta x\ge A$ by the adjacent hub estimate. This gives
+$\beta\ge0.099$, contradicting
+$8\alpha+4\beta+2\sqrt A/D\le\pi$. Thus $P\ge0.98D$ and
+$Q\ge0.938D$. Also $8\alpha+4\beta\le\pi$ implies
+$2\alpha(\alpha+\beta)<0.31$. Substitution in the chord formula
+gives
+\[
+ A'\ge(P-Q)(P+Q-0.31D)>1.6D\delta .
+\]
+Let $z$ be a fixed corner at a hub in $\mathcal P$, with contacts
+$b,c$. For $zy'=\delta$, $y'\in B$, both $y'b,y'c\le t$.
+Indeed the two equalities at $s$ are excluded by the two-circle
+intersection bound, and just one would give $A'\le2\delta\,bc$.
+The projection of $y'-z$ on each of $b-z,c-z$ therefore has
+scalar product greater than $0.8D\delta$. The angle made with
+the bisector towards $b,c$ is strictly less than $\pi/6$.
+Otherwise the smaller scalar product is at most
+$\delta(\sqrt3 Q/2-x/4)<0.8D\delta$, using $x>0.28D$.
+Two such neighbours would be less than $\delta$ apart.
+The fixed corners are distinct since their two $s$-contacts
+determine the hub. This proves the last assertion.
+\end{proof}
+
+\subsection{Four independent edges in at most two paths}
+\begin{lemma}\label{lem:coverlarge}
+Suppose $j\le2$ and $\nu\ge4$. Neither equal openings in
+Lemma~\ref{lem:multicount} nor a nonfixed centred contact is possible.
+\end{lemma}
+\begin{proof}
+We use two projection tests common to the cases. The first is
+\begin{equation}\label{eq:tilt}
+                   A'+\delta^2\ge1.72s\delta,\qquad 12A'>7A .
+\end{equation}
+At a nonfixed centred contact the first inequality holds even with
+$\sqrt3$ in place of $1.72$, by projection onto the central ray
+(\mcode{CenterMark.projection}). For equal angles put $f=P-Q$.
+The equations in the previous proof reduce to
+\[
+       x^2=D(D-s),\qquad D^2(A'+f^2)=2fPs^2 .
+\]
+Since $s>0.875D$, we have $P\ge0.984D$. For any $c'\ge1.7$
+with $c'D^2\le2sP$, we have $A'+f^2\ge c'sf$.
+The function $c'su'-{u'}^2$ is increasing from $0$ to $f$,
+so $A'+\delta^2\ge c's\delta$. Taking $c'=1.72$ gives the
+first inequality. For the second use
+$7(P+Q)<12(1.72s-f)$, since $P\le D$ and $Q^2=s^2-x^2/4$.
+These are the comparisons in \mcode{HighThird.tilted}.
+
+The second test, assuming \eqref{eq:tilt}, is
+\begin{equation}\label{eq:strictpass}
+ A'+\delta^2>\sqrt3s\delta\ \Longrightarrow\
+ \begin{cases}
+        J(U\setminus U_0)\le2\lambda,\\
+        M_U(\delta)+J(U)\le u+2\lambda+5\tau .
+ \end{cases}
+\end{equation}
+For $z\in U$, $zy'=\delta$ and $y'\in W$, the strict projection
+forces every $t$-neighbour of $z$ to be an $s$-neighbour of $y'$.
+Two contacts are excluded by \eqref{eq:weak} and the two-circle
+argument. There are at most two choices of $y'$ for a single
+contact. In $U\setminus U_0$ each point has shortest degree at
+most two by projection at a $t$-contact (\mcode{WeakWide.touched_two}).
+Add the edges at the points of $U_0$ using degree at most six.
+This proves \eqref{eq:strictpass}.
+
+\smallskip\noindent
+\emph{Equal openings without a nonfixed centred contact.}
+If $s\ge0.91D$, we can take $c'=1.79$ above. But $t\ge0.9s$,
+and $(A'+\delta^2)^2\le(4s^2-t^2)\delta^2$ by \eqref{eq:weak}.
+This is impossible, so $s<0.91D$ and $\alpha>0.30$.
+Two adjacent hubs have total opening at least $2\alpha$ by
+the two-hub chord comparison at equal openings
+(\mcode{LevelFans.paired}). If $h\ge8$, a matching among the
+hubs has at least $5-j$ edges. This uses the path decomposition
+and $M_H(D)=h+I-j$. Thus the opening sum with the gaps is
+at least $0.60(5-j)+0.828j>\pi$. Hence $h\le7$,
+$K<M_H(D)\le6$, and $K\le5$. For $K\ge4$ one also has
+$p\ge K+2$, since $M_H(D)<2K$ and the induced forest on
+$\mathcal P\cup\mathcal K$ has no circuit
+(\mcode{HighField.extra_ends}).
+
+In the present case the $p$ fixed corners are isolated in the
+shortest-edge graph of $G$. A neighbour in $W$ would require
+a single $s$-contact, and a neighbour in $U_{\ge2}$ would violate
+the two projections at the extremes of the chord $x>0.28D$.
+Thus $p\le B_0$. In addition, for $\lambda\le2$ the term
+$\binom{\lambda}{2}$ may be omitted from \eqref{eq:lessshort}.
+In the only new case the two points of $U_1$ would be at
+distance $\delta$ and each have four shortest neighbours in $G$.
+Projecting the two supporting $t$-rays in opposite directions
+onto the joining edge would give separation greater than $D$
+(\mcode{WeakWide.short_two}).
+
+The case $d_0=1$ is excluded by \eqref{eq:manylong} and
+\eqref{eq:starneed}--\eqref{eq:lessshort}. If $K\le4$, then
+$\lambda\le2$, and we have
+\[
+           p<L_0+N+3\lambda+5\tau\le3(K-2),
+\]
+contrary to $p>K$ for $K\le3$ and $p\ge K+2$ for $K=4$.
+It follows that $K=5$, $p\ge7$. If $s\le0.882D$, then
+$x\ge0.34D$ and $\sqrt A\ge0.47D$, contradicting
+$7\alpha+2\sqrt A/D\le\pi$. Thus $2sP>1.733D^2$, and
+\eqref{eq:strictpass} applies. By \eqref{eq:raww}, valid
+under \eqref{eq:tilt} by the same arc comparison, and the $p$
+distinct double contacts, $M_W(\delta)\le w-p$.
+It follows from \eqref{eq:starneed} that
+\[
+             7\le p<L_0+N+2\lambda+5\tau\le7,
+\]
+where the last bound uses $L_0+N+2\tau+\lambda\le3$.
+
+\smallskip\noindent
+\emph{A nonfixed centred contact.}
+Here the estimates before the equality case are
+\begin{equation}\label{eq:edgebudget}
+ \begin{gathered}
+ h+j\le7,\quad u\le5,\quad 2\tau+\lambda\le3,\\
+ 2u+5+I\le M_U(\delta)+J(U),\qquad A'+\delta^2=\sqrt3s\delta .
+ \end{gathered}
+\end{equation}
+We explain their derivation. The two rays flanking the central
+one delimit two intervals of the diameter order. Counting spine
+edges in them gives $h+j\le7$ (\mcode{MarkFrame.seven}).
+On pairing the two steps of each jump in the proof of
+\eqref{eq:improved}, allow the two mixed rows at the centred
+contact. If both orientations require the extra allowance, both
+ends of the corresponding diameter are leaves, so that no
+terminal direction contributes there. In place of
+\eqref{eq:improved} the upper bound is $2K+2j$
+(\mcode{Tilted.tilt_weak}). Hence $2+2\tau+\lambda\le K+j$.
+If $K>0$, use $K<M_H(D)$ and $I\le j-1$ to obtain
+$2\tau+\lambda\le3$. If $K=0$ this follows directly.
+The first $s$-count, retaining the fixed corners, gives
+$u\le5$ with the matching and the two flanking intervals.
+
+In the shortest-edge count the estimate without the marked
+step is $M_U(\delta)+J(U)\ge2u+4+I$. Counting the vertices
+with multiple $s$-contacts at the open step of the mark gives
+one more unit (\mcode{Tilted.five_more}). A point of $U$ has
+at most three shortest neighbours in $W$ by \eqref{eq:tilt}
+and the angular separation $\pi/3$. The new lower bound and
+$M_U(\delta)\le\binom u2$ therefore require $u\ge3$.
+If the projection inequality were strict,
+\eqref{eq:strictpass} would give
+$u+5+I\le2\lambda+5\tau\le7$, a contradiction. This proves
+\eqref{eq:edgebudget}.
+
+It remains important to retain the equality in \eqref{eq:edgebudget}.
+Write $U'=U\setminus U_0$, $v'=|U'|$, and let $g$ count the points
+of $U_{\ge2}$ with a shortest neighbour in $W$. Each of these
+$g$ points belongs to an equilateral triangle of side $t$.
+Indeed if the implication used for \eqref{eq:strictpass} fails,
+the two supporting rays in the limiting projection make angle
+$\pi/3$ and both have length $t$. It must fail for a point
+with two contacts by the two-circle exclusion. At two such points
+the projections of their respective triangles along the line
+towards each other are nonnegative, one in each triangle being at
+least $0.865t$. This gives separation at least $1.73t-D>2\delta$
+(\mcode{Tilted.rich_far}). In particular any point has at most
+one shortest neighbour among these $g$ points.
+
+We have
+\[
+ 2\big(M_{U'}(\delta)+J(U')\big)\le2v'+5\lambda+2g,
+ \qquad g+\lambda\le v'.
+\]
+Indeed the other $v'-g$ points contribute at most two each in
+$U'$, and the $g$ points have at most two neighbours each in
+$G$. Edges from $U_1$ to the $g$ points contribute at most
+$\lambda$ extra incidences. Each point of $U_1$ has at most
+two shortest neighbours in $W$, giving the remaining $4\lambda$.
+This proves the stated bound even when all contacts occur at
+equality. If $\tau=0$, the upper bound on $M_U(\delta)+J(U)$ is
+$2u+3\lambda/2<2u+5$. Otherwise $\tau=1$, $\lambda\le1$.
+The omitted point adds at most $3+1+v'-g$ edges, giving
+$2v'+5\lambda/2+4<2u+5$ again. This final contradiction
+proves the lemma.
+\end{proof}

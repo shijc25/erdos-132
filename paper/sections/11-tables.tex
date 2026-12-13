@@ -1,0 +1,198 @@
+\section{Finite tables of distances on circles}\label{sec:tables}
+Let $\TT=\{z\in\CC:|z|=1\}$. For $a\in\RR$, $u\in\CC\setminus\{0\}$
+and $Z\subset\TT$ write
+\[
+                  T(a,u;Z)=\{a+\Rea(uz):z\in Z\}.
+\]
+The parameters relevant to comparison are $(a,|u|)$. For instance
+the squared distances between the points of two concentric circles
+with radii $R,S$ and respective sets of arguments $A,B\subset\TT$
+form the table $T(R^2+S^2,-2RS;A/B)$, where
+$A/B=\{x/y:x\in A,\ y\in B\}$.
+
+\subsection{Two incidence estimates}
+\begin{lemma}\label{lem:cells}
+Let $P\subset X_1\times X_2$ with $X_1,X_2$ finite subsets of $\TT$.
+Consider a finite indexed family $\FF$ of equations
+\begin{equation}\label{eq:separable}
+               a+\Rea(ux)=b+\Rea(vy),\qquad uv\ne0.
+\end{equation}
+Suppose each pair of distinct points of $P$ satisfies at most $B$
+of the equations simultaneously. For every positive integer $h$
+the number of incidences is at most
+\[
+  2|\FF|\bigl(|X_1|/h+|X_2|/h+2\bigr)+B|P|h^2 .
+\]
+\end{lemma}
+\begin{proof}
+Cut each ordered set of arguments in $[0,2\pi)$ into consecutive
+parts of at most $h$ points, all except the last full. Take the
+closed interval spanned by each part. For a fixed equation the
+images of the intervals on either side are intervals of depth
+at most two, since a nonconstant projection of the unit circle
+takes any given value at most twice. Two such image intervals
+can intersect only if the larger left endpoint lies in the other
+interval. Charging to that endpoint bounds the number of cells
+met by twice the total number of parts. Count the first incidence
+of each equation in each cell this way. Every further incidence
+can be paired with the first. There are at most $|P|h^2$ ordered
+pairs in common cells, giving the second term.
+\end{proof}
+
+\begin{lemma}\label{lem:projection}
+On $\TT^2$ the two equations
+\[
+    \Rea(ux)-\Rea(vy)=d,\qquad
+    \Rea(u'x)-\Rea(v'y)=d'
+\]
+have at most four common solutions provided $uv\ne0$,
+$(d,|u|)\ne(0,|v|)$, and either $v,v'$ are linearly independent
+over $\RR$ or $v=v'$ and $u\ne u'$.
+\end{lemma}
+\begin{proof}
+In the second case subtract to find at most two choices of $x$,
+and then at most two choices of $y$. In the first case solve for
+$y=Lx+c$ over $\RR$. Here $L\ne0$ by the first equation.
+On $|x|=1$ the equation $|Lx+c|^2=1$ becomes a polynomial of
+degree at most four on multiplying by $x^2$ and using $\bar x=x^{-1}$.
+If identically zero, comparison at $x,-x$ gives $L^\top c=0$,
+and $L^\top L=(1-|c|^2)I$ by the constant norm. Thus $L$ is
+invertible, $c=0$ and $L$ is orthogonal. The first equation would
+give $d=0$ and $|u|=|v|$.
+\end{proof}
+
+\subsection{Translations}
+\begin{lemma}\label{lem:tables}
+Suppose $Z,W,U,V\subset\TT$ are finite sets depending on a
+parameter $w\to\infty$, with
+\[
+       |U|,|V|\gg w,\qquad |Z/U|,|W/V|\ll w .
+\]
+For $(a,|u|)\ne(b,|v|)$ and $uv\ne0$ one has, uniformly,
+\[
+            |T(a,u;Z)\cap T(b,v;W)|=o(w).
+\]
+\end{lemma}
+\begin{proof}
+For every $\lambda\in U$, $\mu\in V$, consider the equation
+\[
+       a+\Rea(u\lambda x)=b+\Rea(v\mu y)
+           \quad\text{on }(Z/U)\times(W/V).
+\]
+Each common value gives an incidence for every $(\lambda,\mu)$,
+by dividing its two witnesses by the respective translates.
+Split the second coordinate into two half-open semicircles.
+For two distinct grid points in one part apply
+Lemma~\ref{lem:projection} in the unknowns $\lambda,\mu$.
+The two coefficients of $\mu$ are either independent or equal,
+and in the latter case the coefficients of $\lambda$ differ.
+Thus the common value count, by Lemma~\ref{lem:cells} and division
+by $|U||V|$, is
+\[
+                   O(w/h+1+h^2).
+\]
+Take $h=\ceil{w^{1/3}}$. The proof only uses the stated cardinality
+bounds and distinctness of the parameters, even when the two
+parameter pairs are arbitrarily close.
+\end{proof}
+
+We state explicitly the small enlargement of a quotient set used
+with this lemma. If $B\ne\varnothing$, $|B/B|\le J|B|$, then
+\begin{equation}\label{eq:divide}
+                    |(A/B)/B|\le J^3 |A/B| .
+\end{equation}
+Indeed the Ruzsa triangle inequality
+$|P/R||Q|\le|P/Q||R/Q|$ follows by choosing one representation
+of each quotient and using the same denominator in $Q$ for both
+factors. Write $B^2=BB$. The Pl\"unnecke--Ruzsa inequality gives
+$|B^2/B|\le J^3|B|$, so \eqref{eq:divide} follows with $Q=B$,
+$R=B^2$. For completeness, following Petridis~\cite{petridis}, choose $\varnothing\ne H\subset B$
+minimizing $\kappa=|H/B|/|H|$. For any finite $C$,
+$|CH/B|\le\kappa|CH|$. To see this, insert the translates $cH$
+one by one. If the part already present is $cH'$ then the
+increase on division by $B$ is at most
+$|H/B|-|H'/B|\le\kappa(|H|-|H'|)$. Iteration gives
+$|H/B^i|\le J^i|H|$, $i=1,2$. Apply the triangle inequality
+with $P=B^2$, $R=B$, $Q=H$.
+
+In particular if $|B|\gg w$, $|B/B|\ll |B|$ and $|A/B|\ll w$,
+then $Z=A/B$ and $U=B$ meet the first set of hypotheses of
+Lemma~\ref{lem:tables}. This also holds for a one-element $A$.
+
+\subsection{Occupancy of a single circle}
+\begin{proposition}\label{prop:circles}
+Under the hypotheses of Section~\ref{sec:divergence}, every
+circle contains $o(n)$ points of $X$ uniformly.
+\end{proposition}
+\begin{proof}
+Suppose some circles contain $\ge\epsilon n$ points along a
+subsequence. By a similarity take the circle to be $\TT$, put
+$A=X\cap\TT$ and let $l=|A|$. For points on any circle centred at
+zero, with phase set $B$, equal real parts of the quotients imply
+equal chord lengths. Conversely a chord length fixes the real
+part and hence allows at most two quotients. Thus $|B/B|\le2n$.
+
+First, there are only $O_\epsilon(1)$ distinct nonzero moduli
+among points of $X$. For a representative $p$ at each modulus,
+the squared distances to $A$ form $T(1+|p|^2,-2\bar p;A)$,
+of size at least $l/2$. Two such tables for different moduli
+intersect in $o(n)$ values by Lemma~\ref{lem:tables} with both
+translating sets equal to $A$. Taking more than $2/\epsilon$
+representatives, a fixed number, would give more than $n$
+values by the first two terms of inclusion-exclusion.
+
+Fix $p\in X$ with $p\ne0$, $|p|\ne1$. On each circle of radius
+$r>0$ about zero, take the phase set $B$ of points of $X$ whose
+squared distances from $p$ are chord values of $A$. Then
+\[
+        T(|p|^2+r^2,-2r\bar p;B)\subset T(2,-2;A/A).
+\]
+The parameter pairs are different, since $|p|^2+r^2=2$ and
+$r|p|=1$ would force $|p|=r=1$. If $|B|\gg n$, use the
+translating sets $B,A$ and \eqref{eq:divide} for $(A/A)/A$
+in Lemma~\ref{lem:tables}. The first table has at least $|B|/2$
+entries, a contradiction. Summing over the bounded number of
+radii and allowing the origin shows that the maximum number of
+such neighbours of any eligible $p$ is $H=o(n)$. Set $H=0$ if
+there is no such $p$.
+
+There are at least $(l-1)/2$ positive chord lengths, by fixing
+one point of $A$. Omit length $1$ and at most $b$ rare lengths.
+Each remaining length occurs at most $l$ times within $A$ and
+at least $n+1$ times in $X$. Every pair outside $A\times A$
+of one of these lengths has a nonzero end off $\TT$. Hence
+\[
+          \big((l-1)/2-1-b\big)(n-l+1)\le(n-l)H .
+\]
+This is impossible even when $n-l$ stays bounded.
+\end{proof}
+
+\subsection{Two different centres}
+\begin{proposition}\label{prop:twocircles}
+If $A,B$ are disjoint $N$-point subsets of two circles with
+different centres, then $|\DD(A,B)|\gg N^{4/3}$.
+\end{proposition}
+\begin{proof}
+Write the points as $o+rx$ and $ty$ with $o\ne0$, $r,t>0$ and
+$x,y\in\TT$. Discard the centre of the other circle from each
+set if present. Thin the second set to a subset of size $\gg N$
+so the vectors $v_y=ty-o$ have distinct norms and no two are
+parallel. This follows greedily since any fixed norm or direction
+line accounts for at most two points. Bounded $N$ may be absorbed
+in the constant. Denote the remaining phase sets by $X_1,Y_1$.
+
+Let $L(x,y)=|o+rx-ty|^2$. Count solutions of
+$L(x,y)=L(x',y')$. Those with $y=y'$ number $O(N^2)$ by circle
+intersection. On the grid of ordered pairs $y\ne y'$ the equations
+indexed by $(x,x')$ have form \eqref{eq:separable}, with both
+coefficients nonzero. For two different grid points use the other
+expansion
+\[
+         L(x,y)=r^2+|v_y|^2-2r\Rea(x\overline{v_y}).
+\]
+The nonzero difference of constant terms for $y\ne y'$ and the
+choice of directions allow Lemma~\ref{lem:projection} in $x,x'$.
+By Lemma~\ref{lem:cells} the count is
+$O(N^2(N/h+1+h^2))=O(N^{8/3})$ with $h=\ceil{N^{1/3}}$.
+Cauchy--Schwarz gives $|\DD(A,B)|\gg N^4/N^{8/3}$ as claimed.
+\end{proof}

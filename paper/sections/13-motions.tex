@@ -1,0 +1,251 @@
+\section{Rotations and the choice of scale}\label{sec:motions}
+We finish the argument for Theorem~\ref{th:growth}. We follow
+the block construction of Gupta~\cite{gupta}, keeping track of
+the dependence on the chain density $\alpha$. The finite overlap
+estimate of Lemma~\ref{lem:tables} will be applied at the last
+stage, where the scale of a block need not be comparable to $n$.
+
+\subsection{Variation of the distance matrix}
+Give the positive distances of $X$ the ranks $1,\ldots,m$ in
+increasing order and give zero rank zero. On an ordered subchain
+of length $L$ write down the square matrix of ranks.
+The sum of absolute differences along all rows and columns is
+at most $4Lm$, since each row decreases to zero and increases
+afterwards.
+
+Consider two blocks of $w$ consecutive points, each padded by
+$w$ points on either side, with the two padded blocks disjoint.
+If the unpadded rectangle has $l$ different entries, the sum of
+variations inside the padded rectangle is at least $w(l-1)$.
+Indeed reverse the earlier block with its padding, making both
+coordinates increasing. Choose one cell uniformly from each
+of the lower and upper corner squares of side $w$ and connect
+them by a row followed by a column. The rank difference is at
+least $l-1$. Each edge of the rectangle is used with probability
+at most $1/w$.
+
+Consequently in a partition into $B$ blocks of size $w$ the
+number of ordered pairs with more than $Kw$ different distances
+is at most
+\begin{equation}\label{eq:variation}
+                      9B+\frac{36Lm}{Kw^2} .
+\end{equation}
+We may include equal blocks among the exceptional pairs. The
+first term allows for boundary blocks and pairs whose padded
+intervals overlap. For the others a unit of variation is counted
+at most nine times. This proof also applies to a prefix of the
+chain, with $L$ the length used for the variation bound.
+
+\subsection{A product estimate}
+Write $G$ for the group of direct isometries $g(z)=u_g z+c_g$
+of the plane, $u_g\in\TT$. The following is the form of the
+small-product argument needed here.
+
+\begin{lemma}\label{lem:products}
+Fix $k_0,J\ge1$ and set $Q=(k_0J)^2$. Suppose $S,T\subset G$
+are finite, $|S|,|T|\ge s/J$, $|S^{-1}T|\le k_0s$, and the
+$u_g$ for $g\in S$ are distinct. For $s>4096Q^{19}J$ and any
+$p\in\CC$ there is a subset of $S$ of size at least
+$s/(4Q^2J)$ whose images of $p$ are equidistant from one point.
+\end{lemma}
+\begin{proof}
+Put $A=S^{-1}$, $N=|A|$. Choosing one representation $ab^{-1}$
+for each element of $AA^{-1}$ and using the pairs $(at,bt)$
+for $t\in T$ gives
+$|AA^{-1}||T|\le|AT|^2$ and hence $|AA^{-1}|\le QN$.
+We give the popular-product calculation of~\cite[Proposition~4.5]{tao}.
+Let $f(g)=|\{a\in A:ag\in A\}|$. Then
+$\sum f=N^2$ and $\sum f^2\ge N^3/Q$ by Cauchy--Schwarz on
+$AA^{-1}$, since $ab^{-1}=cd^{-1}$ iff $c^{-1}a=d^{-1}b$.
+The symmetric set $U=\{g:f(g)>N/(2Q)\}$ therefore has
+$|U|\ge N/(2Q)$, by discarding at most $N^3/(2Q)$ from the
+second moment and using $f\le N$.
+
+For any finite $B\subset G$,
+\[
+                    |BUA^{-1}|\le 2Q^2 |BA^{-1}|.
+\]
+Indeed fix a representation $x=buc^{-1}$ for each element.
+The pairs $(ba^{-1},auc^{-1})$ with $a,au\in A$ belong to
+$BA^{-1}\times AA^{-1}$. Their product recovers $x$, and
+the first factor then recovers $a$. There are more than $N/(2Q)$
+such pairs for each $x$. Iterating gives
+\[
+                        |U^7|\le|AU^7A^{-1}|\le 128Q^{15}N.
+\]
+Some $a\in A$ has $W=\{g\in U:ag\in A\}$ of size at least
+$|U|/(2Q)\ge N/(4Q^2)$. The rotations in $W$ are distinct
+because $(ag)^{-1}\in S$.
+
+If two elements of $W$ fail to commute, their commutator
+$\tau\in U^4$ is a nonzero translation. The elements
+$h g\tau g^{-1}$ for $g,h\in W$ belong to $U^7$ and are
+distinct. Their rotations recover $h$, and the rotated nonzero
+translation vector recovers $g$. Thus $N^2/(16Q^4)\le128Q^{15}N$,
+contrary to $N>4096Q^{19}$. The elements of $W$ commute and at
+least one has nonidentity rotation. Its unique fixed point $o$
+is fixed by all of $W$. Now $(ag)^{-1}p=g^{-1}a^{-1}p$ is at
+distance $|a^{-1}p-o|$ from $o$, as required.
+\end{proof}
+
+\subsection{Producing a common centre}
+\begin{proposition}\label{prop:centre}
+For some $\beta>0$ depending only on $\alpha$, and for any sufficiently
+large fixed integer $s$, the chain has an ordered subchain of length
+$L\ge\beta n$ and a point $o$ with the following property. All
+distances from the subchain to $o$ are positive, and this sequence
+of radii changes value at most $n/(2s)$ times. Here $n$ may be
+required to be sufficiently large in terms of $s$.
+\end{proposition}
+
+\begin{proof}
+Take $B=\floor{\ell/(2s)}$ disjoint intervals of length $2s$ and
+let $V_i$ be the first $s$ points of each. Call an ordered pair
+admissible when $i\ne j$ and $|\DD(V_i,V_j)|\le k_0s$.
+For fixed sufficiently large $k_0=k_0(\alpha)$ fewer than
+$B^2/10^4$ pairs are inadmissible, by \eqref{eq:variation}
+applied to the partition of the first $2Bs$ points into blocks
+of length $s$. This uses $Bs\ge\alpha n/3$ for large $n$.
+Fix $J=k_0+1$, $Q=(k_0J)^2$ and $g=1/(4Q^2J)$.
+All are independent of $s$.
+
+Choose an anchor block $V_a$ with at most $B/100$ inadmissible
+partners. Apply Lemma~\ref{lem:affine} to pairs of increasing
+triples in $V_a$. This gives a list $\MM$ of direct isometries
+including the identity and a list of nonzero polynomials of
+degree at most two, each list of size at most $F=2s^6$.
+If two observers $p,q$ in a different block have at least three
+common distances to the anchor, the corresponding triples have
+the same order since both observers see the anchor monotonically
+in the same direction. Thus $q=up$ for some $u\in\MM$ unless
+$p$ lies on one of the listed loci. Here and below $up$ denotes
+the action of the isometry $u$.
+
+Discard the inadmissible partners and the blocks meeting any
+listed locus. The latter cost $o(B)$ by Proposition~\ref{prop:locus},
+since $s$ is fixed. In each remaining block consider the $s$ sets
+of distances from its points to the anchor. Each has size $s$
+and their union has size at most $k_0s$. A subfamily with pairwise
+intersections of size at most two has size less than $J$, since
+$Js-2\binom J2>k_0s$ for large $s$. A maximal such family
+therefore has a member meeting at least $s/J$ of the sets in
+at least three values, counting itself. Its observer $p_i$
+and a subset $S_i\subset\MM$ yield at least $s/J$ distinct
+images $up_i\in V_i$.
+
+Two distinct motions with the same rotation have a fixed nonzero
+difference vector on every input. That vector cannot occur between
+two points of each of two different blocks, since the slope
+intervals are disjoint. Discard at most $F^2$ more blocks to make
+the rotations in each $S_i$ distinct. At least $B/2$ blocks remain.
+
+For all but $O(F^4 B)$ pairs of remaining blocks the map
+\[
+           u\longmapsto |p_i-up_j|,\qquad u\in\MM^{-1}\MM,
+\]
+is injective. Indeed two different motions agree at at most one
+$p_j$. For every other $j$, equality of the two distances puts
+$p_i$ on a perpendicular bisector, at most two possibilities on
+the chain. Thus for an admissible pair outside these exceptions
+\[
+                     |S_i^{-1}S_j|\le|\DD(V_i,V_j)|\le k_0s .
+\]
+At least $B/4$ remaining blocks have such a partner, since otherwise
+at least $(B/4)(B/2)$ ordered pairs would be exceptional or
+inadmissible. Apply Lemma~\ref{lem:products} with $S_i,S_j$ to
+obtain at least $gs$ points in each of these blocks on a circle
+of positive radius. We take $s$ large enough that $gs>1$.
+
+Two selected circles from admissible blocks must have the same
+centre. Otherwise, taking equally many points on each would give
+$\gg(gs)^{4/3}>k_0s$ distances by Proposition~\ref{prop:twocircles},
+for sufficiently large $s$. Some centre is therefore common to at
+least $B/8$ of the selected circles, for otherwise at least
+$(B/4)(B/8)$ ordered pairs would have different centres.
+Use the selected points on these circles in their original order.
+Their number is at least $Bgs/8\ge\alpha gn/24$ and their radii
+change at most $B$ times. Take $\beta=\alpha g/24$.
+\end{proof}
+
+\subsection{A change of scale}
+\begin{proof}[Proof of Theorem~\ref{th:growth}]
+Fix $\alpha$ as in Lemma~\ref{lem:chain} and take $\beta$ from
+Proposition~\ref{prop:centre}. Fix an integer $K$ so large in terms
+of $\beta$ that \eqref{eq:variation} gives fewer than $B^2/1000$
+exceptional pairs whenever $Bw\ge\beta n/2$, $L\le n$ and
+$B\ge10^6$. Put
+\[
+       E=100K,\qquad M>16KE,\qquad D_0=\max(2E,4M)
+\]
+with $M$ integral. Call a block pair good if the blocks are different
+and have at most $Kw$ distances between them.
+
+For a group of points at one common positive radius from $o$,
+write its phase set as $A=\{(p-o)/|p-o|\}$. A group has as many
+points as phases. If two such groups with phase sets $A,B'$ are
+in a good pair of blocks, then $|A/B'|\le2Kw$, by the cosine
+formula. If both have at least $w/D_0$ points then
+\begin{equation}\label{eq:phasegrow}
+             |B'/B'|\le |A/B'|^2/|A|\le (2KD_0)^2|B'|.
+\end{equation}
+The roles can be exchanged. In particular whenever the denominator
+group has at least $w/D_0$ points and satisfies \eqref{eq:phasegrow},
+\eqref{eq:divide} gives $|(A/B')/B'|\le 2K(2KD_0)^6w$, even
+for a one-point numerator. By Lemma~\ref{lem:tables} there is
+a fixed $H$ such that for $w>H$ any two squared distance tables
+of this kind with different parameters overlap in at most
+$w/M^4$ values. The tables can come from different good pairs.
+The parameters distinguish unordered pairs of radii, since the
+sum of their squares and their product determine their sum and
+both radii are positive.
+
+We can now choose $s$ in Proposition~\ref{prop:centre}, taking also
+$s>100H/\beta$. All these choices precede the choice of $n$.
+Use the first $N$ points of its subchain, with $N$ the largest
+power of two at most $L$. At each dyadic width $w\mid N$ partition
+this prefix into $B=N/w$ blocks. Call a block light if no radius
+occurs at least $w/E$ times, and rich if some radius occurs at
+least $w/(2E)$ times. Choose the first width, in increasing order,
+at which more than half the blocks are light. Such a width exists
+by Proposition~\ref{prop:circles} at $w=N$. It exceeds one.
+At least half the blocks are rich since at the preceding width
+at least half the children were not light. In particular
+$w/(2E)=o(n)$ by circle occupancy and hence $B\to\infty$.
+Each light block contains an internal change of radius. If $w\le H$,
+more than $N/(2H)\ge\beta n/(4H)$ changes would be required,
+contrary to the bound $n/(2s)$. Thus $w>H$.
+
+There exist rich blocks $u,v$ and light blocks $i,j$ such that
+\[
+               (u,v),\quad (u,i),\quad (u,j),\quad (i,j)
+                    \quad\hbox{are good}.
+\]
+Indeed choose a rich $u$ with fewer than $B/100$ bad partners
+by averaging. It has a rich partner $v$ and more than $B/3$
+light partners, two of which make a good pair.
+The large group in $u$ satisfies \eqref{eq:phasegrow} using $v$.
+If $i$ contains $M$ different radii, take one point of each and
+compare its distances to this group in $u$. Each of the $M$
+tables has size at least $w/(4E)$, and all have different
+parameters. Their union has size at least
+\[
+                  \frac{Mw}{4E}-\binom M2\frac{w}{M^4}>Kw,
+\]
+a contradiction. Thus $i$, and likewise $j$, has fewer than $M$
+radii.
+
+In each of $i,j$ keep just the groups of size $\ge w/(4M)$.
+At least $3w/4$ points remain on each side, in at least $3E/4$
+groups since the blocks are light. All kept groups satisfy
+\eqref{eq:phasegrow} by the good pair $(i,j)$. For each ordered
+pair of retained groups, one on each side, the table has size
+at least half the size of the first group. Summing over the
+ordered pairs gives at least $9Ew/32$. From each unordered
+radius pair keep only the larger of the at most two tables.
+At most $M^2$ tables remain, with distinct parameters. The union
+therefore has size at least
+\[
+                  \frac{9Ew}{64}-\binom{M^2}2\frac{w}{M^4}>Kw .
+\]
+This final contradiction proves the theorem.
+\end{proof}

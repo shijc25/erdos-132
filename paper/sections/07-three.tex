@@ -1,0 +1,276 @@
+\section{The path on five vertices}\label{sec:three}
+By Lemma~\ref{lem:threepath} the spine has the form
+\begin{equation}\label{eq:barepath}
+                         b,\ u,\ a,\ v,\ c
+\end{equation}
+in path order. Thus $bu=ua=av=vc=D$.
+There may still be middle partners. The terminal directions are
+$(u,b)$ and $(v,c)$. In particular $K\le1$, since only $a$ has
+two hub neighbours. We first show that the extra vertices of the
+outer set $C$ are absent.
+
+\begin{lemma}\label{lem:wet}
+In \eqref{eq:barepath}, $R=\varnothing$.
+\end{lemma}
+\begin{proof}
+Suppose $R\ne\varnothing$. The two jumps on $V$ alone are paired.
+In the order on $C$ there is a transition from $V$ to $R$, and
+its opposite transition also goes from $V$ to $R$. Thus no
+open step remains, by \eqref{eq:opens}. Every double $s$-contact
+in $Y$ is a fixed corner. The local ray conditions of
+Appendix~\ref{app:components} hold here. In particular if $z\in T$
+has an $s$-contact at one end of a diameter, equality at $t$ at
+the other end would force a second $s$-contact. The resulting
+fixed corner would require an $s$-chord in a diameter fan,
+whereas all fan chords are at most $t$ in the presence of $R$
+(\mcode{HighThird.wet_local}).
+
+By \eqref{eq:localtwo}, $K=1$ and both terminal directions
+must be retained. Consequently $a\in\mathcal K$,
+$uc=bv=s$, $ab=ac$, and $uv\cdot bc=A$.
+Choose orientation so that the step following $u$ is $u,x$
+and the paired step is $b,y'$, with $x,y'\in R$. The last
+step before $v$ on the opposite side supplies $p\in R$.
+In units with $s=1$ the contacts give
+\begin{align}
+ bx=cp=xy'=uy'&=1,\qquad ax=ap=t,\qquad xv\ge t,\notag\\
+ xp&=1,\qquad ay'=bc,                                  \label{eq:wetcontacts}\\
+ mu&=1,\qquad mx=mv=t\quad\text{for some }m\in T.\notag
+\end{align}
+To see the effect of retaining the directions, the base opposite
+$ub$ has length $s$, so there must be a centred contact on $ub$.
+The only partner of $a$ other than $u$ available to the central
+ray is $v$. This gives $m$ and the equalities at $x$ in
+\mcode{WetThree.marker} and \mcode{WetThree.other_offset}.
+Reflecting the argument gives the contacts at $p$. If the
+$s$-partner of $p$ at the opposite step is $x$, then $xp=1$.
+Otherwise the crossing inequality with this partner and $v$
+gives $xp>t$ from $xv\ge t$ and hence $xp=1$.
+The witness in \eqref{eq:way} must be $y'$ by the order of the
+two steps. Together with $c$ it is on the circles of radii
+$1,t$ at $u$ and its fixed corner. Reflection in the line of
+these centres exchanges $a,b$ and $c,y'$, giving $ay'=bc$.
+These are the two comparisons in \mcode{WetThree.across_inner}
+and \mcode{WetThree.across_tip}.
+
+Let $g=uv$, $k=bc$, $\eta=t^2$ and $\xi=xv^2$ in these units.
+The trapezoid is symmetric about the perpendicular bisector
+of $uv$, which contains $a$. The two points $x,p$ are reflections
+of one another in this line, by $ax=ap$ and $bx=cp$ and the
+side condition at the two steps (\mcode{WetThree.reflected}).
+Since $xp=1$,
+\[
+             D^2=1+gk,\quad ux^2=\xi-g,\qquad
+             0<g<1,\quad k>0,\quad 0<\eta<1 .
+\]
+Either $\xi=\eta$ or $\xi=1$. In the latter case $p$ and $y'$
+are both at distance one from $u$ and $x$. Their two possible
+positions are more than one apart since $ux\le1$, while
+$p,y'\in B$. Thus $p=y'$ and $\eta=k^2$.
+
+Here is a short elimination using only four planar determinants.
+Write
+\[
+ \begin{split}
+ \Delta(Q,L,H,B',C',E')&=
+  4QLH+XYZ-QZ^2-LY^2-HX^2,\\
+ X&=Q+L-B',\quad Y=Q+H-C',\quad Z=L+H-E'.
+ \end{split}
+\]
+For the six squared distances $12,13,14,23,24,34$ of four
+planar points this is four times a Gram determinant, hence zero.
+Put $h'=1+gk$ and $l=\xi-g$. The quadruples
+$(u,v,x,a)$, $(u,v,x,b)$, $(u,v,x,m)$ and $(u,x,a,y')$ give
+respectively the four vanishing polynomials
+\begin{align*}
+ P_1&=\Delta(g^2,l,h',\xi,h',\eta),&
+ P_2&=\Delta(g^2,l,h',\xi,1,1),\\
+ P_3&=\Delta(g^2,l,1,\xi,\eta,\eta),&
+ P_4&=\Delta(l,h',1,\eta,1,k^2).
+\end{align*}
+If $\xi=\eta$, then $P_3=-\eta(\eta-1+g-g^2)(\eta-(1+g)^2)$,
+so $\eta=1-g+g^2$. We now have the following two computations
+in $\mathbb Q[g]$. Write $R_{ij}=\operatorname{Res}_k(P_i,P_j)$,
+taking the resultant after substitution.
+\[
+\begin{array}{@{}llc@{}}
+\toprule
+ \text{substitution} &\text{resultants}&\text{monic gcd}\\
+\midrule
+ \xi=\eta=1-g+g^2 & R_{12},R_{14}&g^8(g-1)^4\\
+ \xi=1,\ \eta=k^2 & R_{12},R_{13}&g^8\\
+\bottomrule
+\end{array}
+\]
+These entries may be obtained by the Sylvester determinant and
+ordinary polynomial division. A common root would make the
+corresponding gcd vanish, impossible for $0<g<1$.
+For an independent check, the formal proof uses explicit polynomial
+combinations giving $11692361g^4k(1-g)^3=0$ and $83g^3k^4=0$,
+respectively. The calculation of the two gcds is included in
+\mcode{finite_checks.py}.
+\end{proof}
+
+\subsection{The count when the outer set consists of diameter endpoints}
+We now have $C=V$, $T=B$. The local count must be modified since
+a fan can have a chord of length $s$. We give the version needed
+in the proof, retaining the equality information at the two jumps.
+
+\begin{lemma}\label{lem:drybudget}
+For the path \eqref{eq:barepath} with $C=V$,
+\begin{equation}\label{eq:drybudget}
+ \begin{split}
+  2(M(s)+M(t))+4\tau+2\lambda+2L_0
+                \le4n+2K+|\mathcal C(X)|+|\mathcal C(V)|.
+ \end{split}
+\end{equation}
+If equality holds, the sum of the weights at each step in
+the table of Lemma~\ref{lem:direction}, with the enlarged sector
+of Appendix~\ref{app:components}, is at least two.
+\end{lemma}
+\begin{proof}
+We indicate precisely which geometric tests replace the local
+ray conditions. The two end chords $ab,ac$ are at most $t$
+by the comparison at a diameter leaf (\mcode{BareThree.ab_t}).
+Among $u,v,b,c$ at most three non-diameter edges have length
+$s$. Otherwise $uv\cdot bc=D^2-s^2=s^2$, impossible.
+Consequently $M_V(s)\le v-2$ when $v=5$, and the same bound
+holds for $v\ge6$ by \eqref{eq:vvvr}. As
+$M(s)\le M_V(s)+y+h_f+o_*$, we have
+\begin{equation}\label{eq:dryfloor}
+                            u+3\le h_f+o_* .
+\end{equation}
+Here and below $u$ in a cardinality expression means $|U|$.
+
+For a point with only one $s$-neighbour, the opposite end of
+any diameter through that neighbour has distance strictly less
+than $t$. The middle-ray test (ii) of Appendix~\ref{app:components}
+is needed only for points with at most one $s$-contact and
+extreme rays whose targets do not form a diameter. These two
+restrictions are proved by projecting at a partner of the middle
+point on the fan. In the case when two partners themselves are
+at distance $s$ the two ordered comparisons are
+\mcode{Top.dry_tilt} and \mcode{Top.dry_down}.
+
+The remaining test concerns $z\in U$ with $za'=zb'=t$ and
+$a'b'=D$. No third point of $X$ is at distance $t$ from $z$.
+Indeed any third ray would be strictly between the two, in
+a sector of angle less than $2\pi/3$, since $t>0.58D$.
+If its target belongs to $B$, the order and the disk at its
+$s$-contact, when present, exclude it (\mcode{unused_edge}).
+For a target in $V$, the projection prohibits a common
+$s$-neighbour in $B$ on the corresponding pair of endpoints
+(\mcode{unused_miss}). Applying this on the two sides of the
+fan contradicts \eqref{eq:dryfloor}. This is the count in
+\mcode{unused_three}. In particular such a pair at $z$ creates
+no additional term in the first row of the weight table.
+
+With these tests, the demand and the bounds
+\eqref{eq:band}--\eqref{eq:seat} apply with the enlarged sector.
+For the two $s$-contacts one uses the fixed-corner comparison
+directly, and for a single $s$-contact the restricted middle-ray
+test suffices. The resulting bounds are \mcode{HighThird.dryReserve},
+\mcode{DryRay.seat_and_arm} and \mcode{DryRay.debt_total}.
+Summation gives \eqref{eq:drybudget}, with $Z=0$. In the
+equality case the table has total weight $4j+2P_0$, equal
+to the sum of the step bounds in \eqref{eq:band}. Each bound
+is therefore attained. Both endpoints of every step are in $V$,
+so each step receives at least two.
+\end{proof}
+
+\subsection{Equality at both ends}
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+Suppose \eqref{eq:high} holds. By Lemmas~\ref{lem:threepath}
+and~\ref{lem:wet} we have the path \eqref{eq:barepath} with
+$C=V$. Orient the order so that the jump has steps $u,c$ and
+$b,v$, with bases $ub,cv$. These steps are determined by the
+two extreme leaves, since middle partners occur strictly inside
+their fans. Let $y'$ be the witness in \eqref{eq:way} for
+$(u,b)\in\mathcal C(X)$, and let $w'$ use this direction.
+The possible pairs $(y',w')$ satisfy one of the three conditions
+\begin{equation}\label{eq:threeplaces}
+\begin{array}{ll}
+ y'=v,\quad w'=c,&\\
+ y'=v,\quad w'\in Y,\quad w'b=w'v=s,&\\
+ w'=c,\quad y'\in Y,\quad y'u=y'c=s.&
+\end{array}
+\end{equation}
+Indeed $y'w'>t$ by the opposite signs of the two determinants
+at the fixed corner (\mcode{Way.dry_apart}). Since $\diam B\le t$,
+one lies in $V$. The order at the step then determines which
+of $v,c$ it is. If the other is in $B$, the strict lower bound
+on their distance forces equality at $s$. This proves
+\eqref{eq:threeplaces}. In particular, if $uv\ne s$, only the
+last case is possible. It gives $bc=s$ and $ac=t$, since
+the fixed fan at $u$ has no middle partner and $c$ uses $(u,b)$.
+
+Suppose first $K=1$. By \eqref{eq:drybudget} at least one
+terminal direction lies in $\mathcal C(X)$, say $(u,b)$.
+The double use at $a$ gives
+\[
+             uc=bv=s,\quad ab=ac,\quad uv\cdot bc=A
+\]
+as in Lemma~\ref{lem:wet}. The corner $z$ at $u$ has $zc=t$.
+If $uv=s$, then $zv\le t$, since $z$ already has its two
+$s$-contacts. With origin $u$, the bisector $z$ is a positive
+multiple of $a+b$, but
+\[
+ z\cdot v\ge z\cdot c,\qquad
+ (a+b)\cdot v=(D^2+s^2)/2<D^2\le(a+b)\cdot c .
+\]
+This excludes $uv=s$. Therefore $bc=s$ and $ac=t$ by
+\eqref{eq:threeplaces}.
+
+Put $b,c$ at $(\pm s/2,0)$. The bases of the isosceles trapezoid
+have lengths $s,A/s$, so the other two vertices have height
+\[
+                   H'=\sqrt{D^2-D^4/(4s^2)}>D/\sqrt2
+\]
+above this axis. The point $a$ lies on the bisector. Its ordinate
+is $H'-\sqrt{D^2-(A/(2s))^2}$ since the other intersection
+would have distance greater than $D$ from $b$. Its absolute
+value is at most $0.293D$. Consequently
+\[
+            ac^2\le s^2/4+(0.293D)^2<(0.58D)^2<t^2,
+\]
+a contradiction. This proves $K=0$.
+
+Now both terms $|\mathcal C(X)|,|\mathcal C(V)|$ in
+\eqref{eq:drybudget} are at most two. Thus equality is
+necessary, both terms are two, and in particular \eqref{eq:threeplaces}
+can be applied at each end with the witness in $V$. We obtain
+\begin{equation}\label{eq:gate}
+ uv=s,\qquad
+        bc=s\quad\text{or there are double $s$-corners
+                         at both steps }u,c\text{ and }b,v .
+\end{equation}
+
+We spell out how the equality in the weight count is used at
+the step $u,c$. The first row is excluded because $v$ is at
+distance at least $s$ from both targets, by the disk comparison
+in \mcode{DryRay.clear_s}. The reversed mixed row would require a
+centred contact, since $vu=s$. The opposite endpoint $v$ would
+then be a leaf, impossible. An open double contact contributes
+at most one since $vu=s$. Thus there must be a forward mixed
+row. In general such a row either requires $bc<s$ with no
+open corner on $u,c$, or gives a centred contact
+(\mcode{DryBand.center_or}). The former is excluded by
+\eqref{eq:gate}. The centred contact supplies $z',x$ with
+\[
+        z'u=s,\qquad z'c=z'x=t,\qquad bc=bx=s,
+\]
+and $z'u$ strictly between $z'x$ and $z'c$. Its weight is at
+most one since $bc=s$. Equality in the step bound therefore
+also gives $w'\in Y$ with $w'u=w'c=s$ and an inner $t$-neighbour.
+
+Now both cross pairs are of length $s$. The inner neighbour of
+$w'$ has distance $s$ from both $b,v$ by the two disk comparisons
+at $w'$ (\mcode{DrySlot.hit}). The paired-corner inequality
+gives $12A'\le7A$ (\mcode{DrySlot.squeeze}). If $xc\ne D$,
+then $xc\le s$ and the sector between $z'x,z'c$ is acute in
+the mixed-row comparison, which gives $12A'>7A$.
+Thus $xc=D$ by \mcode{DryCenter.skew}. Since $c$ is a leaf,
+$x=v$, and so $bv=s$. Reversing the path gives $uc=s$.
+We have proved $uv=bc=bv=uc=s$. The trapezoid product yields
+$D^2-s^2=s^2$, contrary to Proposition~\ref{prop:prelim}.
+\end{proof}
